@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>온누리치과의원</title>
+<style>
+  :root {
+    --bg: #FFF9F3;
+    --surface: #FFFFFF;
+    --surface-soft: #FFF1E4;
+    --ink: #1F1916;
+    --ink-muted: #665B54;
+    --brand: #EE5A00;
+    --brand-dark: #CC4B00;
+    --brand-soft: rgba(238, 90, 0, 0.10);
+    --line: rgba(31, 25, 22, 0.08);
+    --shadow: 0 10px 30px rgba(31, 25, 22, 0.06);
+    --kakao: #FEE500;
+    --kakao-ink: #191919;
+    --radius: 20px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171311;
+      --surface: #221C19;
+      --surface-soft: #2D231E;
+      --ink: #F7F1EB;
+      --ink-muted: #B6A99F;
+      --brand: #FF7828;
+      --brand-dark: #EE5A00;
+      --brand-soft: rgba(255, 120, 40, 0.14);
+      --line: rgba(255, 255, 255, 0.09);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .logo-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.15s ease;
+  }
+  .pill-btn:active { transform: scale(0.97); }
+  .pill-tel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .pill-kakao {
+    background: var(--kakao);
+    color: var(--kakao-ink);
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 18px 0;
+    display: grid;
+    gap: 22px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 780px) {
+    .hero {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+  }
+  .hero-body {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  @media (min-width: 780px) {
+    .hero-body { padding: 40px 38px; }
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: clamp(27px, 4.5vw, 38px);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+  .hero h1 span { color: var(--brand); }
+  .hero p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .btn-main {
+    flex: 1 1 180px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-kakao {
+    background: var(--kakao);
+    color: var(--kakao-ink);
+  }
+  .btn-orange {
+    background: var(--brand);
+    color: #fff;
+  }
+  .hero-media {
+    background: var(--surface-soft);
+    min-height: 240px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-media img {
+    width: 100%;
+    max-width: 280px;
+    max-height: 280px;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+  }
+
+  /* Values */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .section-head span {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .value-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  /* Treatments interactive */
+  .treat-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    min-width: 0;
+  }
+  .treat-tab {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .treat-tab.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .treat-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-top: 8px;
+  }
+  .treat-panel h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .treat-panel p {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    background: var(--surface-soft);
+    padding: 10px 13px;
+    border-radius: 12px;
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Bottom 2-col: Kakao QR + Location */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .qr-box {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .qr-frame {
+    width: 112px;
+    height: 112px;
+    padding: 8px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .qr-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+  .info-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px;
+  }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-label {
+    color: var(--ink-muted);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .info-val {
+    text-align: right;
+    font-weight: 600;
+  }
+  .copy-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    padding: 10px 16px 4px;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">
+        <div class="logo-badge">🦷</div>
+        <span>온누리치과의원</span>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn pill-tel" href="tel:032-676-2875">📞 전화</a>
+        <a class="pill-btn pill-kakao" href="https://pf.kakao.com/_hxkjDX" target="_blank" rel="noopener">💬 카톡상담</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-body">
+        <div class="eyebrow">2004년 개원 · 한 자리에서 20년</div>
+        <h1>고강동 이웃 곁을 지켜온<br><span>온누리치과의원</span>입니다</h1>
+        <p>부천시 오정구 고강동에서 20년 넘게 한결같이 진료해 온 동네 치과입니다. 꼭 필요한 치료만 정직하게 설명해 드리고, 치료 후 정기검진까지 꼼꼼하게 챙겨 드립니다.</p>
+        <div class="cta-row">
+          <a class="btn-main btn-kakao" href="https://pf.kakao.com/_hxkjDX" target="_blank" rel="noopener">💬 카카오톡 예약 · 상담</a>
+          <a class="btn-main btn-orange" href="tel:032-676-2875">📞 032-676-2875</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="hero.jpg" alt="온누리치과의원 안내 이미지">
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>온누리치과의 약속</h2>
+        <span>실력 있는 · 친절한 · 동네 치과</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="value-icon">🏡</div>
+          <h3>한 자리에서 20년</h3>
+          <p>2004년부터 부천 고강동 같은 자리에서 온 가족의 치아 건강을 꾸준히 돌보고 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="value-icon">💬</div>
+          <h3>이해하기 쉬운 설명</h3>
+          <p>현재 치아 상태와 치료 단계·기간을 알기 쉽게 안내해 드려 안심하고 진료받으실 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="value-icon">🔔</div>
+          <h3>치료 후에도 끝까지</h3>
+          <p>보철·임플란트 완성 후 6개월 정기검진까지 잊지 않도록 꼼꼼하게 안내해 드립니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>주요 진료 안내</h2>
+        <span>항목을 눌러 확인하세요</span>
+      </div>
+      <div class="treat-tabs" role="tablist">
+        <button class="treat-tab active" data-tab="endo" role="tab">신경치료 · 크라운</button>
+        <button class="treat-tab" data-tab="implant" role="tab">임플란트</button>
+        <button class="treat-tab" data-tab="denture" role="tab">틀니(의치)</button>
+        <button class="treat-tab" data-tab="general" role="tab">일반진료 · 발치</button>
+      </div>
+      <div class="treat-panel" id="treatPanel"></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="section-head" style="margin-bottom:14px">
+          <h2>카카오톡 채널 상담</h2>
+          <span>24시간 메뉴 안내</span>
+        </div>
+        <div class="qr-box">
+          <div class="qr-frame">
+            <img src="qr.png" alt="온누리치과의원 카카오톡 채널 QR">
+          </div>
+          <div style="flex:1; min-width:170px">
+            <p style="margin:0 0 8px; font-size:14.5px;">카카오톡에서 <strong>온누리치과의원</strong> 또는 ID <strong>onnuridental</strong>을 검색해 보세요.</p>
+            <p style="margin:0 0 12px; font-size:13.5px; color:var(--ink-muted);">치아 통증, 보철 탈락, 치료 단계 안내를 24시간 버튼으로 바로 확인하실 수 있어요.</p>
+            <a class="pill-btn pill-kakao" href="https://pf.kakao.com/_hxkjDX" target="_blank" rel="noopener">💬 카톡 채널 바로가기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="margin-bottom:10px">
+          <h2>오시는 길 · 진료 문의</h2>
+          <span>대표원장 화성은</span>
+        </div>
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-label">주소</span>
+            <span class="info-val" style="user-select:text;-webkit-user-select:text;">경기도 부천시 오정구 지양로152번길 13 (고강동)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">전화번호</span>
+            <span class="info-val"><a href="tel:032-676-2875" style="color:var(--brand)">032-676-2875</a></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">예약/진료시간</span>
+            <span class="info-val">전화 또는 카톡 채널로 편하게 문의해 주세요</span>
+          </div>
+        </div>
+        <p style="margin:12px 0 0; font-size:12.5px; color:var(--ink-muted);">📍 위 주소를 길게 눌러 복사하실 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    온누리치과의원 · 경기도 부천시 오정구 지양로152번길 13 (고강동) · 032-676-2875
+  </footer>
+
+<script>
+  const TREATMENTS = {
+    endo: {
+      title: '신경치료 · 크라운 보철',
+      desc: '치아를 최대한 보존하기 위해 단계별로 꼼꼼하게 신경치료를 진행하고, 보철로 튼튼하게 마무리합니다.',
+      steps: [
+        '보통 주 1회 내원하며, 원장님 안내 일정에 맞춰 예약해 드립니다.',
+        '신경치료 완료 후 떼우기(GI) → 본뜨기 → 크라운 보철 완성 순으로 진행됩니다.',
+        '보철 완성 후에는 6개월 정기검진으로 오래 건강하게 관리해 드립니다.'
+      ]
+    },
+    implant: {
+      title: '임플란트',
+      desc: '정밀 CT 진단과 잇몸뼈 확인을 바탕으로 안전하게 식립하고 사후관리까지 이어갑니다.',
+      steps: [
+        '식립 후 안내해 드린 일정에 따라 경과 확인을 위해 내원합니다.',
+        '잇몸뼈와 잘 결합된 것을 확인한 뒤 힐링 교체 · 본뜨기 · 보철 완성을 진행합니다.',
+        '보철 완성 후에는 6개월마다 정기검진을 권장드립니다.'
+      ]
+    },
+    denture: {
+      title: '맞춤 틀니(의치)',
+      desc: '식사하실 때 불편함이 없도록 교합과 치아 배열을 세밀하게 맞춰 제작합니다.',
+      steps: [
+        '정밀 본뜨기 후 교합(VD) 체크를 진행합니다 (약 1주, 휴일 제외 5일 소요).',
+        '치아 배열 체크(약 3~4일)를 거쳐 편안한 상태로 최종 완성해 드립니다.',
+        '사용 중 불편한 부위가 생기면 언제든 방문해 조정받으실 수 있습니다.'
+      ]
+    },
+    general: {
+      title: '일반진료 · 스케일링 · 발치',
+      desc: '이가 시리거나 아플 때, 기존 보철물이 빠졌을 때 빠르게 원인을 확인하고 치료합니다.',
+      steps: [
+        '빠진 금니·보철물은 버리지 말고 지참해 오시면 재부착 가능 여부를 확인해 드립니다.',
+        '발치 후에는 안내받으신 일정에 맞춰 경과 확인을 위해 내원해 주세요.',
+        '정기 스케일링과 구강검진으로 큰 치료를 미리 예방하세요.'
+      ]
+    }
+  };
+
+  const panel = document.getElementById('treatPanel');
+  function renderTreat(key) {
+    const t = TREATMENTS[key];
+    panel.innerHTML = `
+      <h3>${t.title}</h3>
+      <p>${t.desc}</p>
+      <ul class="steps">
+        ${t.steps.map((s, i) => `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join('')}
+      </ul>
+    `;
+  }
+  document.querySelectorAll('.treat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.treat-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTreat(btn.dataset.tab);
+    });
+  });
+  renderTreat('endo');
+</script>
+</body>
+</html>
