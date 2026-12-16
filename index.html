@@ -469,6 +469,13 @@
   .badge-on-brand { background: #fff; color: var(--brand); }
   .badge-today { background: var(--brand); color: #fff; }
   .is-night .badge-today { background: #fff; color: var(--brand); }
+  @media (max-width: 380px) {
+    .hours-row { flex-wrap: wrap; gap: 6px; padding: 11px 13px; }
+    .hours-row .day { font-size: 14.5px; gap: 5px; }
+    .hours-val .time { font-size: 14.5px; }
+    .badge { font-size: 10px; padding: 2px 6px; }
+    .hours-card { padding: 16px; }
+  }
   .hours-note {
     margin: 13px 0 0;
     padding: 12px 14px;
