@@ -412,11 +412,84 @@
     font-family: inherit;
   }
 
+  /* Hours table */
+  .hours-card { padding: 20px; }
+  .hours-list { display: grid; gap: 8px; }
+  .hours-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+  }
+  .hours-row .day {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+  }
+  .hours-val {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+  }
+  .hours-val .time {
+    font-size: 15.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .hours-val .sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .hours-row.is-off { background: transparent; border: 1px dashed var(--line); }
+  .hours-row.is-off .time { color: var(--ink-muted); }
+  .hours-row.is-night { background: var(--brand); color: #fff; }
+  .hours-row.is-night .sub { color: rgba(255, 255, 255, 0.88); }
+  .hours-row.is-today { box-shadow: inset 0 0 0 2px var(--brand); }
+  .hours-row.is-night.is-today { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85); }
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    white-space: nowrap;
+  }
+  .badge-on-brand { background: #fff; color: var(--brand); }
+  .badge-today { background: var(--brand); color: #fff; }
+  .is-night .badge-today { background: #fff; color: var(--brand); }
+  .hours-note {
+    margin: 13px 0 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
   footer {
     text-align: center;
     color: var(--ink-muted);
     font-size: 12.5px;
     padding: 10px 16px 4px;
+  }
+  footer .foot-hours {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.85;
   }
 </style>
 </head>
@@ -488,6 +561,43 @@
       <div class="treat-panel" id="treatPanel"></div>
     </section>
 
+    <section id="hours">
+      <div class="section-head">
+        <h2>진료시간 안내</h2>
+        <span>토 · 일 휴무</span>
+      </div>
+      <div class="card hours-card">
+        <div class="hours-list">
+          <div class="hours-row" data-days="1,2">
+            <span class="day">월 · 화</span>
+            <span class="hours-val">
+              <span class="time">09:00 ~ 17:00</span>
+              <span class="sub">점심시간 12:30 ~ 14:00</span>
+            </span>
+          </div>
+          <div class="hours-row" data-days="3,5">
+            <span class="day">수 · 금<span class="badge">오전 진료</span></span>
+            <span class="hours-val">
+              <span class="time">09:00 ~ 13:00</span>
+              <span class="sub">오전 진료 후 마감</span>
+            </span>
+          </div>
+          <div class="hours-row is-night" data-days="4">
+            <span class="day">목요일<span class="badge badge-on-brand">야간 진료</span></span>
+            <span class="hours-val">
+              <span class="time">09:00 ~ 20:00</span>
+              <span class="sub">점심시간 12:30 ~ 14:00</span>
+            </span>
+          </div>
+          <div class="hours-row is-off" data-days="0,6">
+            <span class="day">토 · 일</span>
+            <span class="hours-val"><span class="time">휴무</span></span>
+          </div>
+        </div>
+        <p class="hours-note">🕛 점심시간은 <strong>12:30 ~ 14:00</strong>(월·화·목)입니다. 수·금은 오전 진료로 13:00에 마감하고, 목요일은 야간 진료로 20:00까지 진료합니다. 예약·문의는 전화 또는 카카오톡 채널로 편하게 주세요.</p>
+      </div>
+    </section>
+
     <section class="grid-2">
       <div class="card">
         <div class="section-head" style="margin-bottom:14px">
@@ -514,15 +624,15 @@
         <div class="info-list">
           <div class="info-row">
             <span class="info-label">주소</span>
-            <span class="info-val" style="user-select:text;-webkit-user-select:text;">경기도 부천시 오정구 지양로152번길 13 (고강동)</span>
+            <span class="info-val" style="user-select:text;-webkit-user-select:text;">경기도 부천시 오정구 지양로152번길 13, 2층 (고강동)</span>
           </div>
           <div class="info-row">
             <span class="info-label">전화번호</span>
             <span class="info-val"><a href="tel:032-676-2875" style="color:var(--brand)">032-676-2875</a></span>
           </div>
-          <div class="info-row">
-            <span class="info-label">예약/진료시간</span>
-            <span class="info-val">전화 또는 카톡 채널로 편하게 문의해 주세요</span>
+          <div class="info-row" style="align-items:flex-start">
+            <span class="info-label">진료시간</span>
+            <span class="info-val" style="line-height:1.8;">월·화 09:00 ~ 17:00<br>수·금 09:00 ~ 13:00 (오전)<br>목 09:00 ~ 20:00 (야간)<br>토·일 휴무</span>
           </div>
         </div>
         <p style="margin:12px 0 0; font-size:12.5px; color:var(--ink-muted);">📍 위 주소를 길게 눌러 복사하실 수 있습니다.</p>
@@ -531,7 +641,8 @@
   </main>
 
   <footer>
-    온누리치과의원 · 경기도 부천시 오정구 지양로152번길 13 (고강동) · 032-676-2875
+    온누리치과의원 · 경기도 부천시 오정구 지양로152번길 13, 2층 (고강동) · 032-676-2875
+    <span class="foot-hours">진료시간 월·화 09:00~17:00 · 수·금 09:00~13:00 · 목 09:00~20:00 · 토·일 휴무 · 점심시간 12:30~14:00</span>
   </footer>
 
 <script>
@@ -593,6 +704,18 @@
     });
   });
   renderTreat('endo');
+
+  // 오늘 요일 진료시간 강조
+  const todayIdx = new Date().getDay();
+  document.querySelectorAll('.hours-row[data-days]').forEach(row => {
+    const days = row.dataset.days.split(',').map(Number);
+    if (!days.includes(todayIdx)) return;
+    row.classList.add('is-today');
+    const tag = document.createElement('span');
+    tag.className = 'badge badge-today';
+    tag.textContent = '오늘';
+    row.querySelector('.day').appendChild(tag);
+  });
 </script>
 </body>
 </html>
