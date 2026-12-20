@@ -426,6 +426,21 @@
     font-weight: 800;
     line-height: 1.5;
   }
+  .cooldown-msg {
+    margin: 0;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--tl-yellow-bg);
+    color: var(--tl-yellow-ink);
+    border: 2px solid color-mix(in srgb, var(--tl-yellow-ink) 40%, transparent);
+    font-size: 18.5px;
+    font-weight: 800;
+    line-height: 1.55;
+    text-align: center;
+    word-break: keep-all;
+    scroll-margin-top: 90px;
+  }
+  .cooldown-msg::before { content: "⏳ "; }
   .privacy { margin: 0; text-align: center; font-size: 14.5px; color: var(--ink-muted); line-height: 1.6; }
   .fallback { text-align: center; font-size: 15px; color: var(--ink-muted); line-height: 1.7; }
   .fallback a { color: var(--brand-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 4px; }
@@ -825,6 +840,7 @@
       <div class="submit-area">
         <p class="error-msg" id="formError" role="alert" hidden></p>
         <button type="submit" class="submit-btn" id="submitBtn">예약 신청 완료하기</button>
+        <p class="cooldown-msg" id="cooldownMsg" role="status" aria-live="polite" hidden>방금 접수되었어요. 수정이나 추가 신청은 1분 뒤 또는 전화(032-676-2875)로 해 주세요.</p>
         <a class="call-escape" href="tel:032-676-2875">📞 글쓰기 어려우시면 눌러서 바로 전화 (032-676-2875)</a>
       </div>
       <p class="privacy">적어 주신 내용은 온누리치과의원(<strong>onnuridentalclinic@gmail.com</strong>)으로만 전달돼요.</p>
@@ -884,6 +900,18 @@
   const submitBtn = document.getElementById('submitBtn');
   const phoneInput = document.getElementById('phone');
 
+  // ── 연속 제출 방지 (1분 쿨다운) ──
+  const cooldownMsg = document.getElementById('cooldownMsg');
+  const COOLDOWN_MS = 60 * 1000;
+  const COOLDOWN_KEY = 'onnuri_last_reserve_submit';
+  let cooldownTimer = null;
+  function lastSubmitAt() {
+    try { return Number(localStorage.getItem(COOLDOWN_KEY) || 0) || 0; } catch (e) { return 0; }
+  }
+  function markSubmitted() {
+    try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (e) {}
+  }
+
   // '요일 무관' ↔ 다른 요일 상호 배타 처리
   document.querySelectorAll('input[name="days"]').forEach(cb => {
     cb.addEventListener('change', () => {
@@ -924,6 +952,17 @@
     e.preventDefault();
     errorBox.hidden = true;
 
+    // 방금 접수된 뒤 60초 안에 다시 누르면 제출을 막고 안내
+    const elapsed = Date.now() - lastSubmitAt();
+    if (elapsed < COOLDOWN_MS) {
+      cooldownMsg.hidden = false;
+      cooldownMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      clearTimeout(cooldownTimer);
+      cooldownTimer = setTimeout(() => { cooldownMsg.hidden = true; }, COOLDOWN_MS - elapsed + 50);
+      return;
+    }
+    cooldownMsg.hidden = true;
+
     const name = document.getElementById('name').value.trim();
     const phone = phoneInput.value.trim();
     const phoneDigits = phone.replace(/\D/g, '');
@@ -963,6 +1002,7 @@
         headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
         body: data.toString()
       });
+      markSubmitted();
       doneSummary.innerHTML = '';
       const rows = [
         ['성함', name],
