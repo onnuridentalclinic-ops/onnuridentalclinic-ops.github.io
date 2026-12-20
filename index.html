@@ -284,6 +284,19 @@
   .rf-choices.two-col .rf-choice-mark { width: 30px; height: 30px; font-size: 21px; }
   .rf-choices.two-col .rf-choice-title { font-size: 18px; }
   .rf-choices.two-col .rf-choice-flag { display: none !important; }
+  /* 선택한 요일에 진료하지 않는(종료) 시간대: 카드 전체를 흐리게 하고 선택 자체를 막음 */
+  .rf-choice.is-disabled { pointer-events: none; cursor: not-allowed; }
+  .rf-choice.is-disabled .rf-choice-body,
+  .rf-choice input:disabled + .rf-choice-body {
+    opacity: 0.45;
+    filter: grayscale(1);
+    background: color-mix(in srgb, var(--ink-muted) 10%, var(--bg));
+    border-color: var(--line);
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .rf-choice.is-disabled .rf-choice-flag,
+  .rf-choice input:disabled + .rf-choice-body .rf-choice-flag { display: none !important; }
   .reserve-card .rf-error { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--err-soft); color: var(--err); border: 1.5px solid var(--err); font-size: 17px; font-weight: 800; line-height: 1.5; }
   .reserve-card .rf-cooldown-msg { margin: 0; padding: 16px; border-radius: 16px; background: var(--tl-yellow-bg); color: var(--tl-yellow-ink); border: 2px solid color-mix(in srgb, var(--tl-yellow-ink) 40%, transparent); font-size: 18.5px; font-weight: 800; line-height: 1.55; text-align: center; word-break: keep-all; scroll-margin-top: 90px; }
   .reserve-card .rf-cooldown-msg::before { content: "⏳ "; }
@@ -1382,7 +1395,7 @@
       if (digits.length < 9 || digits.length > 11) { rfPhone.classList.add('invalid'); rfPhone.focus(); return rfShowErr('전화번호를 다시 한 번 확인해 주세요. (예: 010-0000-0000)'); }
       if (!symptom) return rfShowErr('어떤 진료가 필요하신지 하나 골라 주세요.');
       if (days.length === 0) return rfShowErr('언제 오시면 좋은지 요일을 하나 골라 주세요.');
-      if (!time) return rfShowErr('몇 시쯤이 좋은지 하나 골라 주세요.');
+      if (!time || time.disabled) return rfShowErr('몇 시쯤이 좋은지 하나 골라 주세요.');
 
       const data = new URLSearchParams();
       data.append(RESERVE_FORM.entries.name, name);
@@ -1449,6 +1462,32 @@
       return null;
     }
 
+    // 요일별로 진료하지 않는(종료) 시간대 — 고른 요일이면 그 시간대는 선택 자체를 막는다
+    var CLOSED_TIMES = {
+      '월요일': ['목요일 야간 (17:00~18:30)', '목요일 야간 (18:30~20:00)'],
+      '화요일': ['목요일 야간 (17:00~18:30)', '목요일 야간 (18:30~20:00)'],
+      '수요일': ['오후 (14:00~15:30)', '오후 (15:30~17:00)', '목요일 야간 (17:00~18:30)', '목요일 야간 (18:30~20:00)'],
+      '금요일': ['오후 (14:00~15:30)', '오후 (15:30~17:00)', '목요일 야간 (17:00~18:30)', '목요일 야간 (18:30~20:00)']
+    };
+
+    function applyTimeAvailability(dayValues) {
+      var closed = {};
+      for (var i = 0; i < dayValues.length; i++) {
+        var list = CLOSED_TIMES[dayValues[i]];
+        if (!list) continue;
+        for (var j = 0; j < list.length; j++) closed[list[j]] = true;
+      }
+      var inputs = document.querySelectorAll(TIME_INPUT);
+      for (var k = 0; k < inputs.length; k++) {
+        var input = inputs[k];
+        var unavailable = !!closed[input.value];
+        input.disabled = unavailable;
+        var label = input.closest('label');
+        if (label) label.classList.toggle('is-disabled', unavailable);
+        if (unavailable && input.checked) input.checked = false;   // 먼저 골라 둔 시간도 즉시 해제
+      }
+    }
+
     var tlData = null;
     var tlTried = false;
 
@@ -1494,6 +1533,7 @@
       var checked = document.querySelectorAll(DAYS_INPUT + ':checked');
       var values = [];
       for (var i = 0; i < checked.length; i++) values.push(checked[i].value);
+      applyTimeAvailability(values);
       var anyDay = values.indexOf('요일 무관') >= 0;
       var days = [];
       if (anyDay) days = DAY_KEYS.slice();
@@ -1505,6 +1545,16 @@
         var label = input.closest('label');
         var badge = label ? label.querySelector('.tl-badge') : null;
         if (!badge) continue;
+
+        if (input.disabled) {
+          // 고른 요일에는 진료하지 않는 시간대 → '종료'만 보이고 선택 불가
+          badge.hidden = false;
+          badge.className = 'tl-badge tl-badge-off';
+          badge.textContent = '종료';
+          badge.removeAttribute('aria-label');
+          badge.removeAttribute('title');
+          continue;
+        }
 
         if (!days.length || !SLOTS[input.value] || !tlData) {
           badge.hidden = true; badge.className = 'tl-badge'; badge.textContent = '';
