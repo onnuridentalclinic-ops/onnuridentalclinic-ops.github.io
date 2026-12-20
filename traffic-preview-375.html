@@ -21,6 +21,11 @@
       var d, w;
       try { d = fr.contentDocument; w = fr.contentWindow; } catch (e) { return; }
       if (!d || !d.querySelector('.tl-box')) return;
+      if (!d.getElementById('hidebar-style')) {
+        var st = d.createElement('style'); st.id = 'hidebar-style';
+        st.textContent = '::-webkit-scrollbar{display:none} html{scrollbar-width:none}';
+        d.head.appendChild(st);
+      }
       var day = q.get('day');
       if (day) {
         var daysSel = isReserve ? 'input[name="days"]' : 'input[name="rf-days"]';
