@@ -248,7 +248,6 @@
   .rf-req, .rf-opt { font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
   .rf-req { background: var(--brand); color: #fff; }
   .rf-opt { background: var(--surface-soft); color: var(--ink); border: 1.5px solid var(--line-strong); }
-  .rf-multi { font-size: 15px; font-weight: 700; color: var(--ink-muted); }
   .rf-input, .rf-textarea { width: 100%; min-height: 60px; padding: 15px 16px; border-radius: 16px; border: 2px solid var(--line-strong); background: var(--bg); color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1.5; outline: none; font-family: inherit; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
   .rf-input::placeholder, .rf-textarea::placeholder { color: var(--ink-muted); opacity: 0.72; font-weight: 500; font-size: 18px; }
   .rf-input:focus, .rf-textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
@@ -873,7 +872,7 @@
       </div>
       <div class="card reserve-card">
         <a class="rf-call-escape" href="tel:032-676-2875">📞 글쓰기 어려우시면 눌러서 바로 전화 (032-676-2875)</a>
-        <p class="reserve-lead">성함과 전화번호만 적으시고, 나머지는 눌러서 골라 주세요. 확인 후 치과에서 전화드려요.</p>
+        <p class="reserve-lead">성함과 전화번호만 적으시고, 나머지는 눌러서 골라 주세요.</p>
         <form id="rf-form" class="rf-form" novalidate>
           <div class="rf-field">
             <label class="rf-label" for="rf-name">성함 <span class="rf-req">필수</span></label>
@@ -882,7 +881,7 @@
           <div class="rf-field">
             <label class="rf-label" for="rf-phone">전화번호 <span class="rf-req">필수</span></label>
             <input class="rf-input" id="rf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
-            <p class="rf-hint">예약 안내를 위해 전화드릴 번호예요. 숫자만 눌러도 돼요.</p>
+            <p class="rf-hint">숫자만 눌러도 돼요.</p>
           </div>
           <fieldset class="rf-field">
             <legend class="rf-label">어떤 진료가 필요하세요? <span class="rf-req">꼭 하나</span></legend>
@@ -930,10 +929,10 @@
             </div>
           </fieldset>
           <fieldset class="rf-field">
-            <legend class="rf-label">언제 오시면 좋으세요? <span class="rf-req">꼭 하나 이상</span> <span class="rf-multi">여러 개 고르셔도 돼요</span></legend>
+            <legend class="rf-label">언제 오시면 좋으세요? <span class="rf-req">꼭 하나</span></legend>
             <div class="rf-choices two-col">
               <label class="rf-choice">
-                <input type="checkbox" name="rf-days" value="월요일">
+                <input type="radio" name="rf-days" value="월요일">
                 <span class="rf-choice-body">
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">월요일</span></span>
@@ -941,7 +940,7 @@
                 </span>
               </label>
               <label class="rf-choice">
-                <input type="checkbox" name="rf-days" value="화요일">
+                <input type="radio" name="rf-days" value="화요일">
                 <span class="rf-choice-body">
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">화요일</span></span>
@@ -949,7 +948,7 @@
                 </span>
               </label>
               <label class="rf-choice">
-                <input type="checkbox" name="rf-days" value="수요일">
+                <input type="radio" name="rf-days" value="수요일">
                 <span class="rf-choice-body">
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">수요일</span><span class="rf-choice-sub">오전만 진료</span></span>
@@ -957,7 +956,7 @@
                 </span>
               </label>
               <label class="rf-choice">
-                <input type="checkbox" name="rf-days" value="목요일">
+                <input type="radio" name="rf-days" value="목요일">
                 <span class="rf-choice-body">
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">목요일</span><span class="rf-choice-sub">야간 진료</span></span>
@@ -965,7 +964,7 @@
                 </span>
               </label>
               <label class="rf-choice">
-                <input type="checkbox" name="rf-days" value="금요일">
+                <input type="radio" name="rf-days" value="금요일">
                 <span class="rf-choice-body">
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">금요일</span><span class="rf-choice-sub">오전만 진료</span></span>
@@ -973,7 +972,7 @@
                 </span>
               </label>
               <label class="rf-choice span-2">
-                <input type="checkbox" name="rf-days" value="요일 무관">
+                <input type="radio" name="rf-days" value="요일 무관">
                 <span class="rf-choice-body">
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">아무 요일이나 괜찮아요</span></span>
@@ -981,7 +980,7 @@
                 </span>
               </label>
             </div>
-            <p class="rf-hint">수요일·금요일은 오전만 진료해요. 토요일·일요일은 쉬어요.</p>
+            <p class="rf-hint">수요일·금요일은 오전만 진료해요. 토요일·일요일은 휴진이에요.</p>
           </fieldset>
           <div class="tl-box">
             <div class="tl-head">
@@ -1108,7 +1107,7 @@
                 </span>
               </label>
             </div>
-            <p class="rf-hint">점심시간은 12시 30분 ~ 2시예요. 정확한 시간은 전화로 같이 정해요.</p>
+            <p class="rf-hint">점심시간은 12시 30분 ~ 2시예요. 정확한 시간은 접수 후에 함께 정해요.</p>
           </fieldset>
           <div class="rf-field">
             <label class="rf-label" for="rf-note">남기실 말씀 <span class="rf-opt">안 적으셔도 됩니다 (선택)</span></label>
@@ -1126,7 +1125,7 @@
         <div class="rf-done" id="rf-done" hidden>
           <div class="done-mark" aria-hidden="true">✓</div>
           <h3>접수되었습니다!</h3>
-          <p class="rf-done-lead">치과에서 확인 후 전화드릴게요.</p>
+          <p class="rf-done-lead">치과에서 접수 내용을 확인할게요.</p>
           <p>바꾸실 게 있으면 032-676-2875로 전화 주세요.</p>
           <div class="rf-done-actions">
             <a class="rf-done-call" href="tel:032-676-2875">📞 032-676-2875 바로 전화</a>
@@ -1326,17 +1325,6 @@
     });
     rfName.addEventListener('input', () => rfName.classList.remove('invalid'));
 
-    rf.querySelectorAll('input[name="rf-days"]').forEach(cb => {
-      cb.addEventListener('change', () => {
-        const any = rf.querySelector('input[name="rf-days"][value="요일 무관"]');
-        if (cb.value === '요일 무관' && cb.checked) {
-          rf.querySelectorAll('input[name="rf-days"]').forEach(o => { if (o !== cb) o.checked = false; });
-        } else if (cb.value !== '요일 무관' && cb.checked && any) {
-          any.checked = false;
-        }
-      });
-    });
-
     rf.addEventListener('input', () => { rfError.hidden = true; });
     rf.addEventListener('change', () => { rfError.hidden = true; });
 
@@ -1369,7 +1357,7 @@
       if (!name) { rfName.classList.add('invalid'); rfName.focus(); return rfShowErr('성함을 적어 주세요.'); }
       if (digits.length < 9 || digits.length > 11) { rfPhone.classList.add('invalid'); rfPhone.focus(); return rfShowErr('전화번호를 다시 한 번 확인해 주세요. (예: 010-0000-0000)'); }
       if (!symptom) return rfShowErr('어떤 진료가 필요하신지 하나 골라 주세요.');
-      if (days.length === 0) return rfShowErr('언제 오시면 좋은지 요일을 하나 이상 골라 주세요.');
+      if (days.length === 0) return rfShowErr('언제 오시면 좋은지 요일을 하나 골라 주세요.');
       if (!time) return rfShowErr('몇 시쯤이 좋은지 하나 골라 주세요.');
 
       const data = new URLSearchParams();
