@@ -9,16 +9,22 @@
     --bg: #FFF9F3;
     --surface: #FFFFFF;
     --surface-soft: #FFF1E4;
-    --ink: #1F1916;
-    --ink-muted: #665B54;
-    --brand: #EE5A00;
-    --brand-dark: #CC4B00;
-    --brand-soft: rgba(238, 90, 0, 0.10);
-    --line: rgba(31, 25, 22, 0.08);
-    --shadow: 0 10px 30px rgba(31, 25, 22, 0.06);
+    --ink: #1A1310;
+    --ink-muted: #4E443E;
+    --brand: #D94800;
+    --brand-dark: #A83800;
+    --brand-soft: #FFE8D6;
+    --line: rgba(26, 19, 16, 0.12);
+    --line-strong: rgba(26, 19, 16, 0.24);
+    --mark-border: #9C8F86;
+    --shadow: 0 10px 30px rgba(26, 19, 16, 0.07);
     --kakao: #FEE500;
     --kakao-ink: #191919;
     --radius: 20px;
+    --ok: #167A4A;
+    --ok-soft: #E2F4EA;
+    --err: #B3260F;
+    --err-soft: #FDE9E4;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -27,18 +33,25 @@
       --surface: #221C19;
       --surface-soft: #2D231E;
       --ink: #F7F1EB;
-      --ink-muted: #B6A99F;
-      --brand: #FF7828;
-      --brand-dark: #EE5A00;
-      --brand-soft: rgba(255, 120, 40, 0.14);
-      --line: rgba(255, 255, 255, 0.09);
+      --ink-muted: #CFC1B6;
+      --brand: #D94800;
+      --brand-dark: #FFC79E;
+      --brand-soft: #4A2A16;
+      --line: rgba(255, 255, 255, 0.16);
+      --line-strong: rgba(255, 255, 255, 0.3);
+      --mark-border: #B6A99F;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --ok: #6FD3A1;
+      --ok-soft: #1E3B2C;
+      --err: #FF9C86;
+      --err-soft: #43221B;
     }
   }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 76px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -94,10 +107,11 @@
     gap: 8px;
   }
   .pill-btn {
+    min-height: 44px;
     padding: 8px 13px;
     border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -155,9 +169,9 @@
     padding: 6px 12px;
     border-radius: 999px;
     background: var(--brand-soft);
-    color: var(--brand);
-    font-size: 13px;
-    font-weight: 700;
+    color: var(--brand-dark);
+    font-size: 14px;
+    font-weight: 800;
   }
   .hero h1 {
     margin: 0;
@@ -181,10 +195,11 @@
   }
   .btn-main {
     flex: 1 1 180px;
+    min-height: 56px;
     padding: 14px 18px;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: 700;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -206,56 +221,63 @@
     border: 1px solid var(--line);
   }
 
-  /* Reserve form */
-  .reserve-card { padding: 20px; }
-  .reserve-lead { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-muted); }
-  .reserve-lead a { color: var(--brand); font-weight: 800; }
-  .rf-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
-  @media (min-width: 640px) { .rf-grid.two { grid-template-columns: 1fr 1fr; } }
-  .rf-field { display: grid; gap: 6px; margin: 0 0 12px; border: none; padding: 0; min-width: 0; }
-  .rf-label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; font-weight: 800; }
-  .rf-req { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
-  .rf-opt { font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--surface-soft); color: var(--ink-muted); }
-  .rf-input, .rf-textarea {
-    width: 100%;
-    padding: 12px 13px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1.5;
-    outline: none;
-    font-family: inherit;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .rf-input::placeholder, .rf-textarea::placeholder { color: var(--ink-muted); opacity: 0.7; }
-  .rf-input:focus, .rf-textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
-  .rf-input.invalid { border-color: #C7371F; }
-  .rf-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-  .rf-chip { position: relative; display: inline-flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .rf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-  .rf-chip span {
-    display: inline-flex; align-items: center; min-height: 42px; padding: 9px 13px;
-    border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg);
-    font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
-    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-  }
-  .rf-chip input:checked + span { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
-  @media (prefers-color-scheme: dark) { .rf-chip input:checked + span { color: var(--ink); } }
-  .rf-chip input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .rf-error { margin: 0 0 6px; padding: 10px 12px; border-radius: 10px; background: rgba(199, 55, 31, 0.1); color: #C7371F; font-size: 13px; font-weight: 700; }
-  .rf-actions { display: grid; gap: 8px; grid-template-columns: 1fr; }
-  @media (min-width: 560px) { .rf-actions { grid-template-columns: 1.2fr 0.8fr; } }
-  .rf-actions .btn-main { flex: initial; padding: 14px 16px; }
-  .rf-submit { cursor: pointer; }
+  /* Reserve form (어르신도 쉽게: 큰 글씨 · 큰 버튼 · 뚜렷한 체크) */
+  .reserve-card { padding: 22px 16px 24px; display: grid; gap: 16px; }
+  @media (min-width: 560px) { .reserve-card { padding: 26px 26px 26px; } }
+  .reserve-card .reserve-lead { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink); background: var(--surface-soft); border-radius: 14px; padding: 12px 14px; text-align: center; line-height: 1.55; word-break: keep-all; }
+  .reserve-card .reserve-lead a { color: var(--brand-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .rf-call-escape { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 64px; padding: 14px; border-radius: 18px; background: var(--brand-soft); border: 2.5px solid var(--brand); color: var(--brand-dark); font-size: 19px; font-weight: 800; line-height: 1.35; text-align: center; letter-spacing: -0.01em; word-break: keep-all; }
+  .rf-call-escape:active { transform: scale(0.985); }
+  .rf-form { display: grid; gap: 24px; }
+  .rf-field { display: grid; gap: 10px; margin: 0; border: none; padding: 0; min-width: 0; }
+  .rf-label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; padding: 0; }
+  .rf-req, .rf-opt { font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .rf-req { background: var(--brand); color: #fff; }
+  .rf-opt { background: var(--surface-soft); color: var(--ink); border: 1.5px solid var(--line-strong); }
+  .rf-multi { font-size: 15px; font-weight: 700; color: var(--ink-muted); }
+  .rf-input, .rf-textarea { width: 100%; min-height: 60px; padding: 15px 16px; border-radius: 16px; border: 2px solid var(--line-strong); background: var(--bg); color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1.5; outline: none; font-family: inherit; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  .rf-input::placeholder, .rf-textarea::placeholder { color: var(--ink-muted); opacity: 0.72; font-weight: 500; font-size: 18px; }
+  .rf-input:focus, .rf-textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  .rf-textarea { resize: vertical; min-height: 108px; }
+  .rf-input.invalid, .rf-textarea.invalid { border-color: var(--err); background: var(--err-soft); }
+  .reserve-card .rf-hint { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
+  .rf-choices { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  .rf-choices.two-col { grid-template-columns: 1fr 1fr; }
+  .rf-choices .span-2 { grid-column: 1 / -1; }
+  @media (max-width: 340px) { .rf-choices.two-col { grid-template-columns: 1fr; } }
+  .rf-choice { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .rf-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+  .rf-choice-body { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 13px; border-radius: 16px; border: 2px solid var(--line-strong); background: var(--bg); transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+  .rf-choice-mark { width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; border: 2.5px solid var(--mark-border); background: var(--surface); display: grid; place-items: center; font-size: 23px; font-weight: 900; line-height: 1; color: transparent; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  .rf-choice-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+  .rf-choice-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+  .rf-choice-sub { font-size: 15px; font-weight: 600; color: var(--ink-muted); line-height: 1.4; word-break: keep-all; }
+  .rf-choice-flag { display: none; flex-shrink: 0; font-size: 14px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--brand); color: var(--brand-dark); white-space: nowrap; }
+  .rf-choice input:checked + .rf-choice-body { border-color: var(--brand); background: var(--brand-soft); box-shadow: inset 0 0 0 2px var(--brand); }
+  .rf-choice input:checked + .rf-choice-body .rf-choice-mark { border-color: var(--brand); background: var(--brand); color: #fff; }
+  .rf-choice input:checked + .rf-choice-body .rf-choice-flag { display: inline-block; }
+  .rf-choice input:focus-visible + .rf-choice-body { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .rf-choices.two-col .rf-choice-body { padding: 10px 10px; gap: 9px; }
+  .rf-choices.two-col .rf-choice-mark { width: 30px; height: 30px; font-size: 21px; }
+  .rf-choices.two-col .rf-choice-title { font-size: 18px; }
+  .rf-choices.two-col .rf-choice-flag { display: none !important; }
+  .reserve-card .rf-error { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--err-soft); color: var(--err); border: 1.5px solid var(--err); font-size: 17px; font-weight: 800; line-height: 1.5; }
+  .rf-submit-area { display: grid; gap: 12px; }
+  .rf-submit { width: 100%; min-height: 66px; padding: 17px 18px; border-radius: 18px; border: none; background: var(--brand); color: #fff; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; box-shadow: 0 8px 20px rgba(217, 72, 0, 0.26); }
+  .rf-submit:active { transform: scale(0.985); }
   .rf-submit:disabled { opacity: 0.6; cursor: default; }
-  .rf-privacy { margin: 10px 0 0; font-size: 12px; color: var(--ink-muted); }
-  .rf-done { padding: 16px 4px; text-align: center; display: grid; gap: 8px; justify-items: center; }
-  .rf-done .done-mark { width: 48px; height: 48px; border-radius: 999px; background: rgba(30, 142, 90, 0.12); color: #1E8E5A; display: grid; place-items: center; font-size: 24px; font-weight: 800; }
-  .rf-done h3 { margin: 0; font-size: 18px; font-weight: 800; }
-  .rf-done p { margin: 0; font-size: 14px; color: var(--ink-muted); }
-  .rf-done-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+  .rf-big-link { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 13px 16px; border-radius: 16px; background: var(--surface-soft); border: 1.5px solid var(--line-strong); color: var(--ink); font-size: 18px; font-weight: 800; text-align: center; }
+  .reserve-card .rf-privacy { margin: 0; font-size: 14.5px; color: var(--ink-muted); line-height: 1.6; text-align: center; }
+  .rf-done { padding: 22px 6px 10px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+  .rf-done .done-mark { width: 74px; height: 74px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); display: grid; place-items: center; font-size: 38px; font-weight: 900; }
+  .reserve-card .rf-done h3 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .reserve-card .rf-done .rf-done-lead { margin: 0; font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+  .reserve-card .rf-done p { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink-muted); line-height: 1.6; }
+  .rf-done-actions { display: grid; gap: 10px; width: 100%; max-width: 420px; }
+  .rf-done-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 13px 14px; border-radius: 16px; font-size: 18px; font-weight: 800; text-align: center; }
+  .rf-done-actions .rf-done-call { background: var(--brand); color: #fff; }
+  .rf-done-actions .rf-done-kakao { background: var(--kakao); color: var(--kakao-ink); }
+  .rf-done-actions .rf-done-home { background: var(--surface-soft); border: 1.5px solid var(--line-strong); color: var(--ink); }
   .reserve-banner {
     display: flex;
     align-items: center;
@@ -381,13 +403,14 @@
   }
   .treat-tab {
     flex: 0 0 auto;
+    min-height: 46px;
     padding: 10px 16px;
     border-radius: 999px;
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--line-strong);
     background: var(--surface);
-    color: var(--ink-muted);
-    font-size: 14px;
-    font-weight: 700;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 800;
     cursor: pointer;
     font-family: inherit;
   }
@@ -559,12 +582,12 @@
   .hours-row.is-today { box-shadow: inset 0 0 0 2px var(--brand); }
   .hours-row.is-night.is-today { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85); }
   .badge {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 800;
     padding: 3px 8px;
     border-radius: 999px;
     background: var(--brand-soft);
-    color: var(--brand);
+    color: var(--brand-dark);
     white-space: nowrap;
   }
   .badge-on-brand { background: #fff; color: var(--brand); }
@@ -575,7 +598,7 @@
     .logo { font-size: 15.5px; gap: 8px; }
     .logo span { white-space: nowrap; }
     .logo-badge { width: 28px; height: 28px; font-size: 15px; border-radius: 9px; }
-    .pill-btn { white-space: nowrap; padding: 7px 11px; font-size: 12.5px; }
+    .pill-btn { white-space: nowrap; padding: 6px 10px; font-size: 14px; }
   }
   @media (max-width: 380px) {
     .hours-row { flex-wrap: wrap; gap: 6px; padding: 11px 13px; }
@@ -589,7 +612,7 @@
     padding: 12px 14px;
     border-radius: 14px;
     border: 1px solid var(--line);
-    font-size: 12.5px;
+    font-size: 14px;
     line-height: 1.65;
     color: var(--ink-muted);
   }
@@ -634,11 +657,12 @@
     align-items: center;
     gap: 5px;
     margin-top: 12px;
-    padding: 9px 13px;
+    min-height: 44px;
+    padding: 10px 14px;
     border-radius: 999px;
     background: var(--brand-soft);
-    color: var(--brand);
-    font-size: 13px;
+    color: var(--brand-dark);
+    font-size: 14.5px;
     font-weight: 800;
   }
 
@@ -758,7 +782,7 @@
             <span class="hours-val"><span class="time">휴무</span></span>
           </div>
         </div>
-        <p class="hours-note">🕛 점심시간은 <strong>12:30 ~ 14:00</strong>(월·화·목)입니다. 수·금은 오전 진료로 13:00에 마감하고, 목요일은 야간 진료로 20:00까지 진료합니다. 예약·문의는 전화, 카카오톡 채널, 또는 <a href="#reserve" style="color:var(--brand);font-weight:800;">예약 시간 남기기</a>로 편하게 주세요.</p>
+        <p class="hours-note">🕛 점심시간은 <strong>12:30 ~ 14:00</strong>(월·화·목)입니다. 수·금은 오전 진료로 13:00에 마감하고, 목요일은 야간 진료로 20:00까지 진료합니다. 예약·문의는 전화, 카카오톡 채널, 또는 <a href="#reserve" style="color:var(--brand-dark);font-weight:800;text-decoration:underline;">예약 시간 남기기</a>로 편하게 주세요.</p>
       </div>
     </section>
 
@@ -768,67 +792,184 @@
         <span>간편 예약 신청</span>
       </div>
       <div class="card reserve-card">
-        <p class="reserve-lead">편하신 요일과 시간대만 남겨주시면 확인 후 전화로 진료 시간을 확정해 드려요. 급하신 분은 <a href="tel:032-676-2875">032-676-2875</a>로 바로 전화 주세요.</p>
-        <form id="rf-form" novalidate>
-          <div class="rf-grid two">
-            <div class="rf-field">
-              <label class="rf-label" for="rf-name">성함 <span class="rf-req">필수</span></label>
-              <input class="rf-input" id="rf-name" type="text" autocomplete="name" placeholder="예) 홍길동" required>
-            </div>
-            <div class="rf-field">
-              <label class="rf-label" for="rf-phone">연락처 <span class="rf-req">필수</span></label>
-              <input class="rf-input" id="rf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
-            </div>
+        <a class="rf-call-escape" href="tel:032-676-2875">📞 글쓰기 어려우시면 눌러서 바로 전화 (032-676-2875)</a>
+        <p class="reserve-lead">성함과 전화번호만 적으시고, 나머지는 눌러서 골라 주세요. 확인 후 치과에서 전화드려요.</p>
+        <form id="rf-form" class="rf-form" novalidate>
+          <div class="rf-field">
+            <label class="rf-label" for="rf-name">성함 <span class="rf-req">필수</span></label>
+            <input class="rf-input" id="rf-name" type="text" autocomplete="name" placeholder="예) 홍길동" required>
+          </div>
+          <div class="rf-field">
+            <label class="rf-label" for="rf-phone">전화번호 <span class="rf-req">필수</span></label>
+            <input class="rf-input" id="rf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+            <p class="rf-hint">예약 안내를 위해 전화드릴 번호예요. 숫자만 눌러도 돼요.</p>
           </div>
           <fieldset class="rf-field">
-            <legend class="rf-label">어떤 진료가 필요하세요? <span class="rf-req">필수</span></legend>
-            <div class="rf-chips">
-              <label class="rf-chip"><input type="radio" name="rf-symptom" value="이가 시리고 아파요"><span>이가 시리고 아파요</span></label>
-              <label class="rf-chip"><input type="radio" name="rf-symptom" value="스케일링 · 검진"><span>스케일링 · 검진</span></label>
-              <label class="rf-chip"><input type="radio" name="rf-symptom" value="임플란트 · 보철 상담"><span>임플란트 · 보철 상담</span></label>
-              <label class="rf-chip"><input type="radio" name="rf-symptom" value="충치 · 잇몸 치료"><span>충치 · 잇몸 치료</span></label>
-              <label class="rf-chip"><input type="radio" name="rf-symptom" value="기타 문의"><span>기타 문의</span></label>
+            <legend class="rf-label">어떤 진료가 필요하세요? <span class="rf-req">꼭 하나</span></legend>
+            <div class="rf-choices">
+              <label class="rf-choice">
+                <input type="radio" name="rf-symptom" value="이가 시리고 아파요" required>
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">😖 이가 시리고 아파요</span><span class="rf-choice-sub">이가 시리거나 아플 때</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-symptom" value="스케일링 · 검진">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🪥 스케일링 · 검진</span><span class="rf-choice-sub">정기 검진, 스케일링 받을 때</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-symptom" value="임플란트 · 보철 상담">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🦷 임플란트 · 보철 상담</span><span class="rf-choice-sub">임플란트, 크라운, 틀니 상담</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-symptom" value="충치 · 잇몸 치료">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🦷 충치 · 잇몸 치료</span><span class="rf-choice-sub">충치나 잇몸이 아플 때</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-symptom" value="기타 문의">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">💬 기타 문의</span><span class="rf-choice-sub">그 밖에 궁금한 것이 있을 때</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
             </div>
           </fieldset>
           <fieldset class="rf-field">
-            <legend class="rf-label">희망 요일 <span class="rf-req">필수</span> <span style="font-size:11.5px;font-weight:600;color:var(--ink-muted);">여러 개 선택 가능</span></legend>
-            <div class="rf-chips">
-              <label class="rf-chip"><input type="checkbox" name="rf-days" value="월요일"><span>월요일</span></label>
-              <label class="rf-chip"><input type="checkbox" name="rf-days" value="화요일"><span>화요일</span></label>
-              <label class="rf-chip"><input type="checkbox" name="rf-days" value="수요일"><span>수요일</span></label>
-              <label class="rf-chip"><input type="checkbox" name="rf-days" value="목요일"><span>목요일 (야간)</span></label>
-              <label class="rf-chip"><input type="checkbox" name="rf-days" value="금요일"><span>금요일</span></label>
-              <label class="rf-chip"><input type="checkbox" name="rf-days" value="요일 무관"><span>요일 무관</span></label>
+            <legend class="rf-label">언제 오시면 좋으세요? <span class="rf-req">꼭 하나 이상</span> <span class="rf-multi">여러 개 고르셔도 돼요</span></legend>
+            <div class="rf-choices two-col">
+              <label class="rf-choice">
+                <input type="checkbox" name="rf-days" value="월요일">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">월요일</span></span>
+                  
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="checkbox" name="rf-days" value="화요일">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">화요일</span></span>
+                  
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="checkbox" name="rf-days" value="수요일">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">수요일</span><span class="rf-choice-sub">오전만 진료</span></span>
+                  
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="checkbox" name="rf-days" value="목요일">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">목요일</span><span class="rf-choice-sub">저녁까지 진료</span></span>
+                  
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="checkbox" name="rf-days" value="금요일">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">금요일</span><span class="rf-choice-sub">오전만 진료</span></span>
+                  
+                </span>
+              </label>
+              <label class="rf-choice span-2">
+                <input type="checkbox" name="rf-days" value="요일 무관">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">아무 요일이나 괜찮아요</span></span>
+                  
+                </span>
+              </label>
             </div>
+            <p class="rf-hint">수요일·금요일은 오전만 진료해요. 토요일·일요일은 쉬어요.</p>
           </fieldset>
           <fieldset class="rf-field">
-            <legend class="rf-label">희망 시간대 <span class="rf-req">필수</span></legend>
-            <div class="rf-chips">
-              <label class="rf-chip"><input type="radio" name="rf-time" value="오전 (09:00~12:30)"><span>오전 (09:00~12:30)</span></label>
-              <label class="rf-chip"><input type="radio" name="rf-time" value="오후 (14:00~17:00)"><span>오후 (14:00~17:00)</span></label>
-              <label class="rf-chip"><input type="radio" name="rf-time" value="목요일 야간 (17:00~20:00)"><span>목요일 야간 (17:00~20:00)</span></label>
-              <label class="rf-chip"><input type="radio" name="rf-time" value="수·금 오전 (09:00~13:00)"><span>수·금 오전 (09:00~13:00)</span></label>
-              <label class="rf-chip"><input type="radio" name="rf-time" value="시간 무관"><span>시간 무관</span></label>
+            <legend class="rf-label">몇 시쯤이 좋으세요? <span class="rf-req">꼭 하나</span></legend>
+            <div class="rf-choices">
+              <label class="rf-choice">
+                <input type="radio" name="rf-time" value="오전 (09:00~12:30)">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🌤️ 오전</span><span class="rf-choice-sub">09:00 ~ 12:30</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-time" value="오후 (14:00~17:00)">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🌞 오후</span><span class="rf-choice-sub">14:00 ~ 17:00</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-time" value="목요일 야간 (17:00~20:00)">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🌙 목요일 저녁 (야간 진료)</span><span class="rf-choice-sub">17:00 ~ 20:00</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-time" value="수·금 오전 (09:00~13:00)">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🌤️ 수요일·금요일 오전</span><span class="rf-choice-sub">09:00 ~ 13:00</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-time" value="시간 무관">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🕐 아무 시간이나 괜찮아요</span><span class="rf-choice-sub">편한 시간으로 맞춰 주세요</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                </span>
+              </label>
             </div>
+            <p class="rf-hint">점심시간은 12시 30분 ~ 2시예요. 정확한 시간은 전화로 같이 정해요.</p>
           </fieldset>
           <div class="rf-field">
-            <label class="rf-label" for="rf-note">남기실 말씀 <span class="rf-opt">선택</span></label>
-            <textarea class="rf-textarea" id="rf-note" rows="3" placeholder="기존 증상이나 궁금한 점을 자유롭게 적어 주세요."></textarea>
+            <label class="rf-label" for="rf-note">남기실 말씀 <span class="rf-opt">안 적으셔도 됩니다 (선택)</span></label>
+            <textarea class="rf-textarea" id="rf-note" rows="3" placeholder="예) 이가 아파요 / 저녁 6시 이후가 좋아요"></textarea>
           </div>
-          <p class="rf-error" id="rf-error" role="alert" hidden></p>
-          <div class="rf-actions">
-            <button type="submit" class="btn-main btn-orange rf-submit" id="rf-submit">📝 예약 시간 남기기</button>
-            <a class="btn-main btn-ghost" href="reserve.html">예약 페이지로 크게 보기 →</a>
+          <div class="rf-submit-area">
+            <p class="rf-error" id="rf-error" role="alert" hidden></p>
+            <button type="submit" class="rf-submit" id="rf-submit">예약 신청 완료하기</button>
+            <a class="rf-call-escape" href="tel:032-676-2875">📞 글쓰기 어려우시면 눌러서 바로 전화 (032-676-2875)</a>
+            <a class="rf-big-link" href="reserve.html">예약 페이지로 크게 보기 →</a>
           </div>
-          <p class="rf-privacy">작성하신 내용은 온누리치과의원(onnuridentalclinic@gmail.com)으로만 전달돼요. · 수·금 오전 진료(09:00~13:00) · 토·일 휴무</p>
+          <p class="rf-privacy">적어 주신 내용은 온누리치과의원(onnuridentalclinic@gmail.com)으로만 전달돼요. · 수·금 오전 진료(09:00~13:00) · 토·일 휴무</p>
         </form>
         <div class="rf-done" id="rf-done" hidden>
           <div class="done-mark" aria-hidden="true">✓</div>
-          <h3>예약 시간을 남겨 주셨습니다!</h3>
-          <p>확인 후 전화로 진료 시간을 안내해 드려요. 급하시면 032-676-2875로 바로 전화 주세요.</p>
+          <h3>접수되었습니다!</h3>
+          <p class="rf-done-lead">치과에서 확인 후 전화드릴게요.</p>
+          <p>바꾸실 게 있으면 032-676-2875로 전화 주세요.</p>
           <div class="rf-done-actions">
-            <a class="pill-btn pill-kakao" href="https://pf.kakao.com/_hxkjDX" target="_blank" rel="noopener">💬 카톡 상담</a>
-            <a class="pill-btn pill-tel" href="tel:032-676-2875">📞 032-676-2875 전화</a>
+            <a class="rf-done-call" href="tel:032-676-2875">📞 032-676-2875 바로 전화</a>
+            <a class="rf-done-kakao" href="https://pf.kakao.com/_hxkjDX" target="_blank" rel="noopener">💬 카톡 상담</a>
+            <a class="rf-done-home" href="reserve.html">📝 예약 페이지로 이동</a>
           </div>
         </div>
       </div>
@@ -864,7 +1005,7 @@
           </div>
           <div class="info-row">
             <span class="info-label">전화번호</span>
-            <span class="info-val"><a href="tel:032-676-2875" style="color:var(--brand)">032-676-2875</a></span>
+            <span class="info-val"><a href="tel:032-676-2875" style="color:var(--brand-dark);font-weight:800;">032-676-2875</a></span>
           </div>
           <div class="info-row" style="align-items:flex-start">
             <span class="info-label">진료시간</span>
@@ -1025,6 +1166,9 @@
       });
     });
 
+    rf.addEventListener('input', () => { rfError.hidden = true; });
+    rf.addEventListener('change', () => { rfError.hidden = true; });
+
     function rfShowErr(msg) {
       rfError.textContent = msg;
       rfError.hidden = false;
@@ -1041,11 +1185,11 @@
       const days = [...rf.querySelectorAll('input[name="rf-days"]:checked')].map(i => i.value);
       const time = rf.querySelector('input[name="rf-time"]:checked');
       const note = rfNote.value.trim();
-      if (!name) { rfName.classList.add('invalid'); rfName.focus(); return rfShowErr('성함을 입력해 주세요.'); }
-      if (digits.length < 9 || digits.length > 11) { rfPhone.classList.add('invalid'); rfPhone.focus(); return rfShowErr('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)'); }
-      if (!symptom) return rfShowErr('어떤 진료가 필요하신지 하나 선택해 주세요.');
-      if (days.length === 0) return rfShowErr('희망 요일을 하나 이상 선택해 주세요.');
-      if (!time) return rfShowErr('희망 시간대를 하나 선택해 주세요.');
+      if (!name) { rfName.classList.add('invalid'); rfName.focus(); return rfShowErr('성함을 적어 주세요.'); }
+      if (digits.length < 9 || digits.length > 11) { rfPhone.classList.add('invalid'); rfPhone.focus(); return rfShowErr('전화번호를 다시 한 번 확인해 주세요. (예: 010-0000-0000)'); }
+      if (!symptom) return rfShowErr('어떤 진료가 필요하신지 하나 골라 주세요.');
+      if (days.length === 0) return rfShowErr('언제 오시면 좋은지 요일을 하나 이상 골라 주세요.');
+      if (!time) return rfShowErr('몇 시쯤이 좋은지 하나 골라 주세요.');
 
       const data = new URLSearchParams();
       data.append(RESERVE_FORM.entries.name, name);
@@ -1069,8 +1213,8 @@
         rfDone.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
         rfSubmit.disabled = false;
-        rfSubmit.textContent = '📝 예약 시간 남기기';
-        rfShowErr('전송에 실패했어요. 잠시 후 다시 시도하시거나 032-676-2875로 전화 주세요.');
+        rfSubmit.textContent = '예약 신청 완료하기';
+        rfShowErr('전송에 실패했어요. 잠시 후 다시 눌러 주시거나 032-676-2875로 전화 주세요.');
       }
     });
   })();
