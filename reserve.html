@@ -741,25 +741,25 @@
               <th scope="row"><span>14:00</span><span>~15:30</span></th>
               <td class="tl-cell tl-empty" data-tl="월.a1">…</td>
               <td class="tl-cell tl-empty" data-tl="화.a1">…</td>
-              <td class="tl-off">휴진</td>
+              <td class="tl-off">종료</td>
               <td class="tl-cell tl-empty" data-tl="목.a1">…</td>
-              <td class="tl-off">휴진</td>
+              <td class="tl-off">종료</td>
             </tr>
             <tr>
               <th scope="row"><span>15:30</span><span>~17:00</span></th>
               <td class="tl-cell tl-empty" data-tl="월.a2">…</td>
               <td class="tl-cell tl-empty" data-tl="화.a2">…</td>
-              <td class="tl-off">휴진</td>
+              <td class="tl-off">종료</td>
               <td class="tl-cell tl-empty" data-tl="목.a2">…</td>
-              <td class="tl-off">휴진</td>
+              <td class="tl-off">종료</td>
             </tr>
             <tr>
               <th scope="row"><span>17:00</span><span>~20:00</span></th>
-              <td class="tl-off">휴진</td>
-              <td class="tl-off">휴진</td>
-              <td class="tl-off">휴진</td>
+              <td class="tl-off">종료</td>
+              <td class="tl-off">종료</td>
+              <td class="tl-off">종료</td>
               <td class="tl-cell tl-empty" data-tl="목.n1">…</td>
-              <td class="tl-off">휴진</td>
+              <td class="tl-off">종료</td>
             </tr>
           </tbody>
         </table>
@@ -1134,10 +1134,10 @@
         }
 
         if (!cands.length) {
-          // 고른 요일에 없는 시간대(예: 수·금 오후)는 '휴진'
+          // 고른 요일에 없는 시간대(예: 수·금 오후)는 '종료'
           badge.hidden = false;
           badge.className = 'tl-badge tl-badge-off';
-          badge.textContent = '휴진';
+          badge.textContent = '종료';
           continue;
         }
 
