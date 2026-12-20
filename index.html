@@ -711,26 +711,26 @@
   }
   .tl-head { display: grid; gap: 3px; padding: 0 6px; }
   .tl-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink); }
-  .tl-sub { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
+  .tl-sub { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-muted); line-height: 1.45; word-break: keep-all; }
   .tl-table { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
-  .tl-table thead th { font-size: 16px; font-weight: 800; color: var(--ink); padding: 2px 0 4px; text-align: center; }
+  .tl-table thead th { font-size: 15px; font-weight: 800; color: var(--ink); padding: 1px 0 3px; text-align: center; }
   .tl-table thead th.tl-th-time { font-size: 12px; font-weight: 700; color: var(--ink-muted); width: 72px; text-align: left; padding-left: 2px; }
   .tl-table tbody th { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); text-align: left; line-height: 1.22; padding: 2px 0 2px 2px; letter-spacing: -0.03em; white-space: nowrap; }
   .tl-table tbody th span { display: block; }
   .tl-table tbody th .tl-tag { font-size: 10px; font-weight: 800; color: var(--brand-dark); letter-spacing: 0; }
   .tl-table tbody th .tl-range { font-size: 10.5px; letter-spacing: -0.04em; }
-  .tl-cell { text-align: center; vertical-align: middle; border-radius: 10px; padding: 3px 0; line-height: 1.15; }
-  .tl-cell .tl-dot { display: block; font-size: 15px; line-height: 1.15; }
-  .tl-cell .tl-word { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+  .tl-cell { text-align: center; vertical-align: middle; border-radius: 10px; padding: 2px 0; line-height: 1.12; }
+  .tl-cell .tl-dot { display: block; font-size: 14px; line-height: 1.12; }
+  .tl-cell .tl-word { display: block; font-size: 12px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
   .tl-cell.tl-green { background: var(--tl-green-bg); color: var(--tl-green-ink); }
   .tl-cell.tl-yellow { background: var(--tl-yellow-bg); color: var(--tl-yellow-ink); }
   .tl-cell.tl-red { background: var(--tl-red-bg); color: var(--tl-red-ink); }
   .tl-cell.tl-empty { color: var(--ink-muted); font-size: 15px; font-weight: 700; }
   .tl-none { text-align: center; vertical-align: middle; font-size: 13px; font-weight: 700; color: var(--ink-muted); opacity: 0.55; }
   .tl-off { text-align: center; vertical-align: middle; font-size: 11.5px; font-weight: 700; color: var(--tl-off-ink); background: transparent; }
-  .tl-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding: 2px 4px 0; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .tl-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px; padding: 1px 4px 0; font-size: 14px; font-weight: 800; color: var(--ink); }
   .tl-lg { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
-  .tl-lg > span:first-child { font-size: 16px; line-height: 1; }
+  .tl-lg > span:first-child { font-size: 15px; line-height: 1; }
   .tl-foot { margin: 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
   .tl-status { margin: 0; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
   .tl-status.is-error { color: var(--err); font-weight: 800; }
@@ -982,7 +982,7 @@
           <div class="tl-box">
             <div class="tl-head">
               <p class="tl-title">🕘 요일·시간대 여유 한눈에 보기</p>
-              <p class="tl-sub">요일을 고르시면 아래 시간대 버튼 옆에 여유가 바로 표시돼요.</p>
+              <p class="tl-sub">실시간 접수 기준이에요. 요일을 고르시면 시간대 버튼 옆에 여유가 표시돼요.</p>
             </div>
             <table class="tl-table" aria-label="요일별 시간대 예약 여유 현황">
               <thead>
@@ -1059,7 +1059,7 @@
               <span class="tl-lg"><span aria-hidden="true">🟡</span> 보통</span>
               <span class="tl-lg"><span aria-hidden="true">🔴</span> 마감 임박</span>
             </div>
-            <p class="tl-foot">– 없는 시간대 · 수·금은 오전만 진료 · 접수에 따라 달라질 수 있어요</p>
+            <p class="tl-foot">– 없는 시간대 · 수·금은 오전만 진료</p>
             <p class="tl-status" id="tlStatus" role="status" aria-live="polite">실시간 현황을 불러오는 중…</p>
           </div>
           <fieldset class="rf-field">
