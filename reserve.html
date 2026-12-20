@@ -358,17 +358,13 @@
   }
   .choice-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
   .choice-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink); word-break: keep-all; }
-  .choice-title.evening-title { font-size: clamp(12.5px, 4.05vw, 17.5px); letter-spacing: -0.025em; white-space: nowrap; }
-  /* 목요일 저녁 옵션: 좁은 화면에서도 제목 한 줄 유지 */
-  @media (max-width: 400px) {
-    .choice:has(.evening-title) .choice-body { gap: 7px; padding: 10px 8px; }
-    .choice:has(.evening-title) .choice-mark { width: 25px; height: 25px; font-size: 18px; border-radius: 8px; }
-    .choice:has(.evening-title) .tl-badge { font-size: 10.5px; padding: 3px 5px; }
-  }
-  @media (max-width: 345px) {
+  .choice-title.evening-title { font-size: clamp(12.5px, 4vw, 17.5px); letter-spacing: -0.025em; white-space: nowrap; }
+  /* 목요일 저녁 옵션: 제목 한 줄 유지 — 왼쪽 체크박스·여백·텍스트 시작 열은 다른 시간대 카드와 똑같이 두고 배지만 다음 줄로 내림 */
+  @media (max-width: 440px) {
     .choice:has(.evening-title) .choice-body { flex-wrap: wrap; }
-    .choice:has(.evening-title) .choice-text { flex: 1 1 calc(100% - 36px); }
+    .choice:has(.evening-title) .choice-text { flex: 1 1 calc(100% - 44px); }
     .choice:has(.evening-title) .tl-badge { margin-left: auto; }
+    .choice:has(.evening-title) .choice-flag { margin-left: auto; }
   }
   .choice-sub { font-size: 15px; font-weight: 600; color: var(--ink-muted); line-height: 1.4; word-break: keep-all; }
   .choice-flag {

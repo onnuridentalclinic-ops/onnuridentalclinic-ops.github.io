@@ -264,17 +264,13 @@
   .rf-choice-mark { width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; border: 2.5px solid var(--mark-border); background: var(--surface); display: grid; place-items: center; font-size: 23px; font-weight: 900; line-height: 1; color: transparent; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
   .rf-choice-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
   .rf-choice-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink); word-break: keep-all; }
-  .rf-choice-title.evening-title { font-size: clamp(12.5px, 4.05vw, 17.5px); letter-spacing: -0.025em; white-space: nowrap; }
-  /* 목요일 저녁 옵션: 좁은 화면에서도 제목 한 줄 유지 */
-  @media (max-width: 400px) {
-    .rf-choice:has(.evening-title) .rf-choice-body { gap: 7px; padding: 10px 8px; }
-    .rf-choice:has(.evening-title) .rf-choice-mark { width: 25px; height: 25px; font-size: 18px; border-radius: 8px; }
-    .rf-choice:has(.evening-title) .tl-badge { font-size: 10.5px; padding: 3px 5px; }
-  }
-  @media (max-width: 345px) {
+  .rf-choice-title.evening-title { font-size: clamp(12.5px, 4vw, 17.5px); letter-spacing: -0.025em; white-space: nowrap; }
+  /* 목요일 저녁 옵션: 제목 한 줄 유지 — 왼쪽 체크박스·여백·텍스트 시작 열은 다른 시간대 카드와 똑같이 두고 배지만 다음 줄로 내림 */
+  @media (max-width: 440px) {
     .rf-choice:has(.evening-title) .rf-choice-body { flex-wrap: wrap; }
-    .rf-choice:has(.evening-title) .rf-choice-text { flex: 1 1 calc(100% - 36px); }
+    .rf-choice:has(.evening-title) .rf-choice-text { flex: 1 1 calc(100% - 44px); }
     .rf-choice:has(.evening-title) .tl-badge { margin-left: auto; }
+    .rf-choice:has(.evening-title) .rf-choice-flag { margin-left: auto; }
   }
   .rf-choice-sub { font-size: 15px; font-weight: 600; color: var(--ink-muted); line-height: 1.4; word-break: keep-all; }
   .rf-choice-flag { display: none; flex-shrink: 0; font-size: 14px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--brand); color: var(--brand-dark); white-space: nowrap; }
