@@ -25,6 +25,13 @@
     --ok-soft: #E2F4EA;
     --err: #B3260F;
     --err-soft: #FDE9E4;
+    --tl-green-bg: #E2F4EA;
+    --tl-green-ink: #11643C;
+    --tl-yellow-bg: #FFF3C4;
+    --tl-yellow-ink: #6B4A00;
+    --tl-red-bg: #FDE3DC;
+    --tl-red-ink: #A6200B;
+    --tl-off-ink: #8C8078;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -45,6 +52,13 @@
       --ok-soft: #1E3B2C;
       --err: #FF9C86;
       --err-soft: #43221B;
+      --tl-green-bg: #1E3B2C;
+      --tl-green-ink: #8FE3B8;
+      --tl-yellow-bg: #453811;
+      --tl-yellow-ink: #FFD666;
+      --tl-red-bg: #46211A;
+      --tl-red-ink: #FFA08C;
+      --tl-off-ink: #9A8E85;
     }
   }
 
@@ -684,6 +698,62 @@
     font-size: 12px;
     opacity: 0.85;
   }
+
+  /* ── 예약 현황 신호등 (요일 × 시간대) ───────────────────── */
+  .tl-box {
+    border: 2px solid var(--line-strong);
+    border-radius: 18px;
+    background: var(--bg);
+    padding: 14px 8px 12px;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .tl-head { display: grid; gap: 3px; padding: 0 6px; }
+  .tl-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink); }
+  .tl-sub { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
+  .tl-table { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+  .tl-table thead th { font-size: 16px; font-weight: 800; color: var(--ink); padding: 2px 0 4px; text-align: center; }
+  .tl-table thead th.tl-th-time { font-size: 12px; font-weight: 700; color: var(--ink-muted); width: 72px; text-align: left; padding-left: 2px; }
+  .tl-table tbody th { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); text-align: left; line-height: 1.22; padding: 2px 0 2px 2px; letter-spacing: -0.03em; white-space: nowrap; }
+  .tl-table tbody th span { display: block; }
+  .tl-table tbody th .tl-tag { font-size: 10px; font-weight: 800; color: var(--brand-dark); letter-spacing: 0; }
+  .tl-table tbody th .tl-range { font-size: 10.5px; letter-spacing: -0.04em; }
+  .tl-cell { text-align: center; vertical-align: middle; border-radius: 10px; padding: 3px 0; line-height: 1.15; }
+  .tl-cell .tl-dot { display: block; font-size: 15px; line-height: 1.15; }
+  .tl-cell .tl-word { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+  .tl-cell.tl-green { background: var(--tl-green-bg); color: var(--tl-green-ink); }
+  .tl-cell.tl-yellow { background: var(--tl-yellow-bg); color: var(--tl-yellow-ink); }
+  .tl-cell.tl-red { background: var(--tl-red-bg); color: var(--tl-red-ink); }
+  .tl-cell.tl-empty { color: var(--ink-muted); font-size: 15px; font-weight: 700; }
+  .tl-none { text-align: center; vertical-align: middle; font-size: 13px; font-weight: 700; color: var(--ink-muted); opacity: 0.55; }
+  .tl-off { text-align: center; vertical-align: middle; font-size: 11.5px; font-weight: 700; color: var(--tl-off-ink); background: transparent; }
+  .tl-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding: 2px 4px 0; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .tl-lg { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .tl-lg > span:first-child { font-size: 16px; line-height: 1; }
+  .tl-foot { margin: 0; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
+  .tl-status { margin: 0; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
+  .tl-status.is-error { color: var(--err); font-weight: 800; }
+
+  /* 시간대 버튼 오른쪽 신호등 배지 */
+  .tl-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .tl-badge.tl-green { background: var(--tl-green-bg); color: var(--tl-green-ink); }
+  .tl-badge.tl-yellow { background: var(--tl-yellow-bg); color: var(--tl-yellow-ink); }
+  .tl-badge.tl-red { background: var(--tl-red-bg); color: var(--tl-red-ink); }
+  .tl-badge.tl-badge-off { background: transparent; color: var(--tl-off-ink); border: 1.5px dashed var(--line-strong); padding: 3px 7px; font-weight: 700; }
+  .tl-badge .tl-badge-day { font-size: 12px; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -909,6 +979,89 @@
             </div>
             <p class="rf-hint">수요일·금요일은 오전만 진료해요. 토요일·일요일은 쉬어요.</p>
           </fieldset>
+          <div class="tl-box">
+            <div class="tl-head">
+              <p class="tl-title">🕘 요일·시간대 여유 한눈에 보기</p>
+              <p class="tl-sub">요일을 고르시면 아래 시간대 버튼 옆에 여유가 바로 표시돼요.</p>
+            </div>
+            <table class="tl-table" aria-label="요일별 시간대 예약 여유 현황">
+              <thead>
+                <tr>
+                  <th class="tl-th-time" scope="col">시간</th>
+                  <th scope="col">월</th>
+                  <th scope="col">화</th>
+                  <th scope="col">수</th>
+                  <th scope="col">목</th>
+                  <th scope="col">금</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span>09:00</span><span>~10:30</span></th>
+                  <td class="tl-cell tl-empty" data-tl="월.m1">…</td>
+                  <td class="tl-cell tl-empty" data-tl="화.m1">…</td>
+                  <td class="tl-none">–</td>
+                  <td class="tl-cell tl-empty" data-tl="목.m1">…</td>
+                  <td class="tl-none">–</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="tl-tag">수·금</span><span class="tl-range">09:00~10:30</span></th>
+                  <td class="tl-none">–</td>
+                  <td class="tl-none">–</td>
+                  <td class="tl-cell tl-empty" data-tl="수.w1">…</td>
+                  <td class="tl-none">–</td>
+                  <td class="tl-cell tl-empty" data-tl="금.w1">…</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>10:30</span><span>~12:30</span></th>
+                  <td class="tl-cell tl-empty" data-tl="월.m2">…</td>
+                  <td class="tl-cell tl-empty" data-tl="화.m2">…</td>
+                  <td class="tl-none">–</td>
+                  <td class="tl-cell tl-empty" data-tl="목.m2">…</td>
+                  <td class="tl-none">–</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="tl-tag">수·금</span><span class="tl-range">10:30~13:00</span></th>
+                  <td class="tl-none">–</td>
+                  <td class="tl-none">–</td>
+                  <td class="tl-cell tl-empty" data-tl="수.w2">…</td>
+                  <td class="tl-none">–</td>
+                  <td class="tl-cell tl-empty" data-tl="금.w2">…</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>14:00</span><span>~15:30</span></th>
+                  <td class="tl-cell tl-empty" data-tl="월.a1">…</td>
+                  <td class="tl-cell tl-empty" data-tl="화.a1">…</td>
+                  <td class="tl-off">휴진</td>
+                  <td class="tl-cell tl-empty" data-tl="목.a1">…</td>
+                  <td class="tl-off">휴진</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>15:30</span><span>~17:00</span></th>
+                  <td class="tl-cell tl-empty" data-tl="월.a2">…</td>
+                  <td class="tl-cell tl-empty" data-tl="화.a2">…</td>
+                  <td class="tl-off">휴진</td>
+                  <td class="tl-cell tl-empty" data-tl="목.a2">…</td>
+                  <td class="tl-off">휴진</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>17:00</span><span>~20:00</span></th>
+                  <td class="tl-off">휴진</td>
+                  <td class="tl-off">휴진</td>
+                  <td class="tl-off">휴진</td>
+                  <td class="tl-cell tl-empty" data-tl="목.n1">…</td>
+                  <td class="tl-off">휴진</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="tl-legend" aria-label="범례">
+              <span class="tl-lg"><span aria-hidden="true">🟢</span> 여유</span>
+              <span class="tl-lg"><span aria-hidden="true">🟡</span> 보통</span>
+              <span class="tl-lg"><span aria-hidden="true">🔴</span> 마감 임박</span>
+            </div>
+            <p class="tl-foot">– 는 그 요일에 없는 시간대 · 수·금은 오전만(09:00~13:00) 진료해요</p>
+            <p class="tl-status" id="tlStatus" role="status" aria-live="polite">실시간 현황을 불러오는 중…</p>
+          </div>
           <fieldset class="rf-field">
             <legend class="rf-label">몇 시쯤이 좋으세요? <span class="rf-req">꼭 하나</span></legend>
             <div class="rf-choices">
@@ -918,6 +1071,7 @@
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">🌤️ 이른 오전</span><span class="rf-choice-sub">09:00 ~ 10:30</span></span>
                   <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                  <span class="tl-badge" data-tl-badge hidden></span>
                 </span>
               </label>
               <label class="rf-choice">
@@ -926,6 +1080,7 @@
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">☀️ 늦은 오전</span><span class="rf-choice-sub">10:30 ~ 12:30</span></span>
                   <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                  <span class="tl-badge" data-tl-badge hidden></span>
                 </span>
               </label>
               <label class="rf-choice">
@@ -934,6 +1089,7 @@
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">🌤️ 이른 오후</span><span class="rf-choice-sub">14:00 ~ 15:30</span></span>
                   <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                  <span class="tl-badge" data-tl-badge hidden></span>
                 </span>
               </label>
               <label class="rf-choice">
@@ -942,6 +1098,7 @@
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">☀️ 늦은 오후</span><span class="rf-choice-sub">15:30 ~ 17:00</span></span>
                   <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                  <span class="tl-badge" data-tl-badge hidden></span>
                 </span>
               </label>
               <label class="rf-choice">
@@ -950,14 +1107,25 @@
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">🌙 목요일 저녁 (야간 진료)</span><span class="rf-choice-sub">17:00 ~ 20:00</span></span>
                   <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                  <span class="tl-badge" data-tl-badge hidden></span>
                 </span>
               </label>
               <label class="rf-choice">
-                <input type="radio" name="rf-time" value="수·금 오전 (09:00~13:00)">
+                <input type="radio" name="rf-time" value="수·금 오전 (09:00~10:30)">
                 <span class="rf-choice-body">
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
-                  <span class="rf-choice-text"><span class="rf-choice-title">🌤️ 수요일·금요일 오전</span><span class="rf-choice-sub">09:00 ~ 13:00</span></span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">🌤️ 수·금 이른 오전</span><span class="rf-choice-sub">09:00 ~ 10:30</span></span>
                   <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                  <span class="tl-badge" data-tl-badge hidden></span>
+                </span>
+              </label>
+              <label class="rf-choice">
+                <input type="radio" name="rf-time" value="수·금 오전 (10:30~13:00)">
+                <span class="rf-choice-body">
+                  <span class="rf-choice-mark" aria-hidden="true">✓</span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">☀️ 수·금 늦은 오전</span><span class="rf-choice-sub">10:30 ~ 13:00</span></span>
+                  <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                  <span class="tl-badge" data-tl-badge hidden></span>
                 </span>
               </label>
               <label class="rf-choice">
@@ -966,6 +1134,7 @@
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
                   <span class="rf-choice-text"><span class="rf-choice-title">🕐 아무 시간이나 괜찮아요</span><span class="rf-choice-sub">편한 시간으로 맞춰 주세요</span></span>
                   <span class="rf-choice-flag" aria-hidden="true">선택됨</span>
+                  <span class="tl-badge" data-tl-badge hidden></span>
                 </span>
               </label>
             </div>
@@ -1239,6 +1408,199 @@
         rfShowErr('전송에 실패했어요. 잠시 후 다시 눌러 주시거나 032-676-2875로 전화 주세요.');
       }
     });
+  })();
+</script>
+<script>
+  // ── 예약 현황 신호등 (요일 × 시간대 실시간 여유) ──────────────
+  //  · Apps Script 웹 앱: (요일×시간대)별 건수·상태(green/yellow/red)만 받아요.
+  //  · 실패해도 예약 신청 폼 제출은 그대로 동작합니다.
+  (function () {
+    var TL_API_URL = 'https://script.google.com/macros/s/AKfycbzo5-UOD6GqKrDBOiIMRN56WzxkMR8PCz4-TTjUUt84K3xem8MiA16L-ik7rZTASaP9/exec';
+    var DAY_KEYS = ['월', '화', '수', '목', '금'];
+    var NAME_TO_DAY = { '월요일': '월', '화요일': '화', '수요일': '수', '목요일': '목', '금요일': '금' };
+    var STATUS = {
+      green:  { dot: '🟢', word: '여유',      cellWord: '여유', rank: 0 },
+      yellow: { dot: '🟡', word: '보통',      cellWord: '보통', rank: 1 },
+      red:    { dot: '🔴', word: '마감 임박', cellWord: '마감', rank: 2 }
+    };
+    var DAYS_INPUT = 'input[name="rf-days"]';
+    var TIME_INPUT = 'input[name="rf-time"]';
+    // 시간대 버튼 value → 요일별 슬롯 (수·금 오전은 09:00~10:30 / 10:30~13:00 두 칸)
+    var SLOTS = {
+      '오전 (09:00~10:30)':        { wf: 'w1', other: 'm1' },
+      '오전 (10:30~12:30)':        { wf: 'w2', other: 'm2' },
+      '오후 (14:00~15:30)':        { wf: null, other: 'a1' },
+      '오후 (15:30~17:00)':        { wf: null, other: 'a2' },
+      '목요일 야간 (17:00~20:00)': { thu: 'n1' },
+      '수·금 오전 (09:00~10:30)':  { wf: 'w1' },
+      '수·금 오전 (10:30~13:00)':  { wf: 'w2' }
+    };
+
+    function slotFor(value, day) {
+      var rule = SLOTS[value];
+      if (!rule) return null;   // '시간 무관' 등
+      if (rule.wf !== undefined) {
+        var isWF = (day === '수' || day === '금');
+        return isWF ? rule.wf : (rule.other || null);
+      }
+      if (rule.thu !== undefined) return day === '목' ? rule.thu : null;
+      return null;
+    }
+
+    var tlData = null;
+    var tlTried = false;
+
+    function cellOf(day, slot) {
+      if (!tlData || !tlData.cells) return null;
+      var d = tlData.cells[day];
+      return (d && slot) ? (d[slot] || null) : null;
+    }
+
+    function setStatus(text, isError) {
+      var el = document.getElementById('tlStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('is-error', !!isError);
+    }
+
+    function renderTable() {
+      var cells = document.querySelectorAll('[data-tl]');
+      for (var i = 0; i < cells.length; i++) {
+        var td = cells[i];
+        var parts = td.getAttribute('data-tl').split('.');
+        var day = parts[0], slot = parts[1];
+        var c = cellOf(day, slot);
+        td.textContent = '';
+        if (!c) {
+          td.className = 'tl-cell tl-empty';
+          td.textContent = tlTried ? '–' : '…';
+          continue;
+        }
+        var meta = STATUS[c.status] || STATUS.green;
+        td.className = 'tl-cell tl-' + c.status;
+        var dot = document.createElement('span');
+        dot.className = 'tl-dot'; dot.setAttribute('aria-hidden', 'true'); dot.textContent = meta.dot;
+        var word = document.createElement('span');
+        word.className = 'tl-word'; word.textContent = meta.cellWord;
+        td.appendChild(dot); td.appendChild(word);
+        td.setAttribute('title', day + '요일 ' + meta.word + ' (' + c.count + '건)');
+        td.setAttribute('aria-label', day + '요일 ' + meta.word);
+      }
+    }
+
+    function renderBadges() {
+      var checked = document.querySelectorAll(DAYS_INPUT + ':checked');
+      var values = [];
+      for (var i = 0; i < checked.length; i++) values.push(checked[i].value);
+      var anyDay = values.indexOf('요일 무관') >= 0;
+      var days = [];
+      if (anyDay) days = DAY_KEYS.slice();
+      else for (var j = 0; j < values.length; j++) { if (NAME_TO_DAY[values[j]]) days.push(NAME_TO_DAY[values[j]]); }
+
+      var inputs = document.querySelectorAll(TIME_INPUT);
+      for (var k = 0; k < inputs.length; k++) {
+        var input = inputs[k];
+        var label = input.closest('label');
+        var badge = label ? label.querySelector('.tl-badge') : null;
+        if (!badge) continue;
+
+        if (!days.length || !SLOTS[input.value] || !tlData) {
+          badge.hidden = true; badge.className = 'tl-badge'; badge.textContent = '';
+          continue;
+        }
+
+        var cands = [];
+        for (var d = 0; d < days.length; d++) {
+          var slot = slotFor(input.value, days[d]);
+          if (!slot) continue;
+          var c = cellOf(days[d], slot);
+          if (c) cands.push({ day: days[d], status: c.status });
+        }
+
+        if (!cands.length) {
+          // 고른 요일에는 없는 시간대: 수·금 전용 칸이면 '수·금만', 아니면 '휴진'
+          var rule = SLOTS[input.value];
+          var wfOnly = rule && rule.wf !== undefined && !rule.other;
+          var onlyWF = days.length > 0;
+          for (var x = 0; x < days.length; x++) { if (days[x] !== '수' && days[x] !== '금') onlyWF = false; }
+          badge.hidden = false;
+          badge.className = 'tl-badge tl-badge-off';
+          badge.textContent = (wfOnly && !onlyWF) ? '수·금만' : '휴진';
+          continue;
+        }
+
+        var best = cands[0];
+        for (var m = 1; m < cands.length; m++) {
+          if (STATUS[cands[m].status].rank < STATUS[best.status].rank) best = cands[m];
+        }
+        var meta = STATUS[best.status];
+        badge.hidden = false;
+        badge.className = 'tl-badge tl-' + best.status;
+        badge.textContent = '';
+        if (days.length > 1) {
+          var dspan = document.createElement('span');
+          dspan.className = 'tl-badge-day';
+          dspan.textContent = best.day;
+          badge.appendChild(dspan);
+        }
+        var tspan = document.createElement('span');
+        tspan.textContent = meta.dot + ' ' + meta.word;
+        badge.appendChild(tspan);
+        badge.setAttribute('aria-label', (days.length > 1 ? best.day + '요일 ' : '') + meta.word);
+        badge.setAttribute('title', (days.length > 1 ? '고른 요일 중 가장 여유 있는 날: ' + best.day + '요일 ' : '') + meta.word);
+      }
+    }
+
+    async function loadTraffic() {
+      var urls = [];
+      var host = location.hostname || '';
+      // 피클 미니앱 등에서는 페이지의 백엔드(api/traffic)를 먼저 탄다
+      if (location.protocol !== 'file:' && !/(^|\.)github\.io$/.test(host)) urls.push('api/traffic');
+      urls.push(TL_API_URL + (TL_API_URL.indexOf('?') >= 0 ? '&' : '?') + '_=' + Date.now());
+      for (var i = 0; i < urls.length; i++) {
+        try {
+          var ctrl = new AbortController();
+          var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+          var res = await fetch(urls[i], { cache: 'no-store', signal: ctrl.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          var json = await res.json();
+          if (json && json.ok && json.cells) return json;
+        } catch (err) { /* 다음 경로 시도 */ }
+      }
+      return null;
+    }
+
+    function applyTraffic(data) {
+      tlTried = true;
+      tlData = data || null;
+      renderTable();
+      if (data) {
+        var hhmm = '';
+        if (data.updatedAt) {
+          var at = new Date(data.updatedAt);
+          if (!isNaN(at.getTime())) hhmm = at.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+        }
+        setStatus('실시간 현황' + (hhmm ? ' · ' + hhmm + ' 기준' : '') + ' — 접수 상황에 따라 달라질 수 있어요.');
+      } else {
+        setStatus('지금은 실시간 현황을 불러오지 못했어요. 예약 신청은 그대로 하실 수 있고, 전화(032-676-2875)로 문의하셔도 됩니다.', true);
+      }
+      renderBadges();
+    }
+
+    async function refresh() {
+      var data = await loadTraffic();
+      applyTraffic(data);
+    }
+
+    var boxes = document.querySelectorAll(DAYS_INPUT);
+    for (var b = 0; b < boxes.length; b++) boxes[b].addEventListener('change', renderBadges);
+
+    renderTable();
+    renderBadges();
+    refresh();
+    setInterval(function () { if (!document.hidden) refresh(); }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
   })();
 </script>
 </body>
