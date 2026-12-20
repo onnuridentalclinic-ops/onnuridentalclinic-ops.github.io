@@ -37,6 +37,7 @@
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
@@ -998,7 +999,6 @@
     const rfName = document.getElementById('rf-name');
     const rfPhone = document.getElementById('rf-phone');
     const rfNote = document.getElementById('rf-note');
-    if (!rf) return;
 
     rfPhone.addEventListener('input', () => {
       const d = rfPhone.value.replace(/\D/g, '').slice(0, 11);
