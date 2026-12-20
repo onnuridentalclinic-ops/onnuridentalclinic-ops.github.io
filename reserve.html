@@ -900,9 +900,9 @@
   const submitBtn = document.getElementById('submitBtn');
   const phoneInput = document.getElementById('phone');
 
-  // ── 연속 제출 방지 (1분 쿨다운) ──
+  // ── 연속 제출 방지 (5분 쿨다운) ──
   const cooldownMsg = document.getElementById('cooldownMsg');
-  const COOLDOWN_MS = 60 * 1000;
+  const COOLDOWN_MS = 5 * 60 * 1000;
   const COOLDOWN_KEY = 'onnuri_last_reserve_submit';
   let cooldownTimer = null;
   function lastSubmitAt() {
@@ -952,7 +952,7 @@
     e.preventDefault();
     errorBox.hidden = true;
 
-    // 방금 접수된 뒤 60초 안에 다시 누르면 제출을 막고 안내
+    // 방금 접수된 뒤 5분 안에 다시 누르면 제출을 막고 안내
     const elapsed = Date.now() - lastSubmitAt();
     if (elapsed < COOLDOWN_MS) {
       cooldownMsg.hidden = false;
