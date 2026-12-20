@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>traffic preview 375x812 (검수용 임시 페이지)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #d9d9d9; }
+  iframe { display: block; border: 0; width: 375px; height: 812px; background: #fff; }
+</style>
+</head>
+<body>
+<iframe id="fr" src="reserve.html"></iframe>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var src = q.get('src') || 'reserve.html';
+    var fr = document.getElementById('fr');
+    var isReserve = src.indexOf('reserve') >= 0;
+    if (src !== 'reserve.html') fr.src = src;
+    function apply() {
+      var d, w;
+      try { d = fr.contentDocument; w = fr.contentWindow; } catch (e) { return; }
+      if (!d || !d.querySelector('.tl-box')) return;
+      if (!d.getElementById('hidebar-style')) {
+        var st = d.createElement('style'); st.id = 'hidebar-style';
+        st.textContent = '::-webkit-scrollbar{display:none} html{scrollbar-width:none}';
+        d.head.appendChild(st);
+      }
+      var day = q.get('day');
+      if (day) {
+        var daysSel = isReserve ? 'input[name="days"]' : 'input[name="rf-days"]';
+        d.querySelectorAll(daysSel).forEach(function (i) {
+          i.checked = (day === 'all' ? i.value !== '요일 무관' : i.value === day);
+          i.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      }
+      var time = q.get('time');
+      if (time) {
+        var timeSel = isReserve ? 'input[name="time"]' : 'input[name="rf-time"]';
+        d.querySelectorAll(timeSel).forEach(function (i) {
+          if (i.value.indexOf(time) >= 0) { i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); }
+        });
+      }
+      var off = parseInt(q.get('off') || '0', 10);
+      var target = q.get('at') === 'time' ? d.querySelector(isReserve ? 'legend' : 'legend') : null;
+      var box = d.querySelector('.tl-box');
+      if (q.get('at') === 'time') {
+        var lg = d.querySelector(isReserve ? '.field legend.label' : '.rf-field legend.rf-label');
+        var all = d.querySelectorAll('legend');
+        for (var k = 0; k < all.length; k++) { if (all[k].textContent.indexOf('몇 시쯤') >= 0) { lg = all[k]; break; } }
+        if (lg && w) w.scrollTo(0, Math.max(0, lg.getBoundingClientRect().top + w.scrollY - (off || 8)));
+      } else if (box && w) {
+        w.scrollTo(0, Math.max(0, box.getBoundingClientRect().top + w.scrollY - (off || 8)));
+      }
+    }
+    fr.addEventListener('load', function () { setTimeout(apply, 500); setTimeout(apply, 1800); });
+  })();
+</script>
+</body>
+</html>
