@@ -811,6 +811,21 @@
   .tl-week-tab[aria-selected="true"] .tl-week-tab-date { color: #FFE8D6; }
   .tl-week-tab:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 
+  /* ── 임플란트·틀니 상담 시간대 제한 ─────────────────────── */
+  .implant-notice {
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    border: 1.5px solid var(--brand);
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .tl-badge.tl-badge-implant { background: var(--brand-soft); color: var(--brand-dark); border: 1.5px dashed var(--brand); padding: 4px 9px; font-weight: 800; }
+
   /* 시간대 버튼 오른쪽 신호등 배지 */
   .tl-badge {
     flex-shrink: 0;
@@ -1166,6 +1181,7 @@
                 <p class="rstep-sub">하나만 누르시면 돼요 · 고른 요일에 진료가 끝난 시간은 흐리게 보여요</p>
               </div>
             </div>
+            <p class="implant-notice" id="rf-implantNotice" hidden>🦷 임플란트·틀니 상담은 오전 9시·오후 2시 시간대만 예약 가능해요.</p>
             <div class="rf-choices">
               <label class="rf-choice">
                 <input type="radio" name="rf-time" value="오전 (09:00~10:30)" required>
@@ -1543,6 +1559,10 @@
     };
     var DAYS_INPUT = 'input[name="rf-days"]';
     var TIME_INPUT = 'input[name="rf-time"]';
+    var SYMPTOM_INPUT = 'input[name="rf-symptom"]';
+    var IMPLANT_VALUE = '임플란트·틀니';
+    // 임플란트·틀니 상담은 오전 9시(09:00~10:30)·오후 2시(14:00~15:30) 시간대만 예약 가능
+    var IMPLANT_OK_TIMES = { '오전 (09:00~10:30)': true, '오후 (14:00~15:30)': true };
 
     // ── 이번 주 / 다음 주 날짜 · 휴진 설정 ─────────────────────
     //  · 이번 주·다음 주 월~금 날짜는 오늘(한국 시간) 기준으로 자동 계산해요.
@@ -1697,6 +1717,13 @@
       '금요일': ['오후 (14:00~15:30)', '오후 (15:30~17:00)', '목요일 야간 (17:00~18:30)', '목요일 야간 (18:30~20:00)']
     };
 
+    // 😁 '임플란트·틀니'를 골랐으면 오전 9시(09:00~10:30)·오후 2시(14:00~15:30) 시간대만 남긴다
+    function isImplantSelected() {
+      var boxes = document.querySelectorAll(SYMPTOM_INPUT + ':checked');
+      for (var i = 0; i < boxes.length; i++) if (boxes[i].value === IMPLANT_VALUE) return true;
+      return false;
+    }
+
     function applyTimeAvailability(dayValues) {
       var closed = {};
       for (var i = 0; i < dayValues.length; i++) {
@@ -1704,13 +1731,20 @@
         if (!list) continue;
         for (var j = 0; j < list.length; j++) closed[list[j]] = true;
       }
+      var implant = isImplantSelected();
       var inputs = document.querySelectorAll(TIME_INPUT);
       for (var k = 0; k < inputs.length; k++) {
         var input = inputs[k];
-        var unavailable = !!closed[input.value];
+        var dayClosed = !!closed[input.value];                                  // 고른 요일이라 진료 끝
+        var implantClosed = implant && !IMPLANT_OK_TIMES[input.value];         // 임플란트 상담 시간대가 아님
+        var unavailable = dayClosed || implantClosed;                            // 요일 규칙 AND 임플란트 규칙
         input.disabled = unavailable;
         var label = input.closest('label');
-        if (label) label.classList.toggle('is-disabled', unavailable);
+        if (label) {
+          label.classList.toggle('is-disabled', unavailable);
+          // 요일 때문에 이미 진료 끝인 칸은 '진료 끝'으로, 임플란트 규칙 때문에 막힌 칸만 '임플란트 상담 외 시간'으로 보여 준다
+          label.classList.toggle('is-implant-limited', implantClosed && !dayClosed);
+        }
         if (unavailable && input.checked) input.checked = false;   // 먼저 골라 둔 시간도 즉시 해제
       }
     }
@@ -1808,6 +1842,8 @@
       var values = [];
       for (var i = 0; i < checked.length; i++) values.push(checked[i].value);
       applyTimeAvailability(values);
+      var implantNotice = document.getElementById('rf-implantNotice');
+      if (implantNotice) implantNotice.hidden = !isImplantSelected();
       var anyDay = values.indexOf('요일 무관') >= 0;
       var days = [];
       if (anyDay) {
@@ -1823,12 +1859,20 @@
         if (!badge) continue;
 
         if (input.disabled) {
-          // 고른 요일에는 진료하지 않는 시간대 → '진료 끝'만 보이고 선택 불가
           badge.hidden = false;
-          badge.className = 'tl-badge tl-badge-off';
-          badge.textContent = '진료 끝';
-          badge.removeAttribute('aria-label');
-          badge.removeAttribute('title');
+          if (label && label.classList.contains('is-implant-limited')) {
+            // 임플란트·틀니 상담은 오전 9시·오후 2시 시간대만 가능
+            badge.className = 'tl-badge tl-badge-implant';
+            badge.textContent = '임플란트 상담 외 시간';
+            badge.setAttribute('aria-label', '임플란트·틀니 상담 시간 아님');
+            badge.setAttribute('title', '임플란트·틀니 상담은 오전 9시·오후 2시 시간대만 예약할 수 있어요');
+          } else {
+            // 고른 요일에는 진료하지 않는 시간대 → '진료 끝'만 보이고 선택 불가
+            badge.className = 'tl-badge tl-badge-off';
+            badge.textContent = '진료 끝';
+            badge.removeAttribute('aria-label');
+            badge.removeAttribute('title');
+          }
           continue;
         }
 
@@ -1940,6 +1984,8 @@
 
     var boxes = document.querySelectorAll(DAYS_INPUT);
     for (var b = 0; b < boxes.length; b++) boxes[b].addEventListener('change', renderBadges);
+    var symBoxes = document.querySelectorAll(SYMPTOM_INPUT);
+    for (var sb = 0; sb < symBoxes.length; sb++) symBoxes[sb].addEventListener('change', renderBadges);
 
     renderWeek();
     renderTable();
