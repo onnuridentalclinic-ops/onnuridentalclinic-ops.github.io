@@ -482,6 +482,21 @@
   .choice.is-holiday input:disabled + .choice-body .choice-title,
   .choice.is-holiday input:disabled + .choice-body .choice-sub { color: var(--tl-holiday-ink); }
   .choice.is-holiday input:disabled + .choice-body .choice-mark { border-color: var(--tl-holiday-ink); border-style: dashed; background: var(--surface); }
+  /* 이미 지난 요일(지난 날짜 · 오늘 진료 끝) 버튼: 잠그되 이유가 읽히도록 차분한 회색 카드로 */
+  .sub-past { display: none; }
+  .choice.is-past .sub-past { display: inline; }
+  .choice.is-past .sub-normal,
+  .choice.is-past .sub-holiday { display: none; }
+  .choice.is-past input:disabled + .choice-body {
+    opacity: 1;
+    filter: none;
+    background: var(--tl-holiday-bg);
+    border-color: var(--line-strong);
+    border-style: dashed;
+  }
+  .choice.is-past input:disabled + .choice-body .choice-title,
+  .choice.is-past input:disabled + .choice-body .choice-sub { color: var(--tl-holiday-ink); }
+  .choice.is-past input:disabled + .choice-body .choice-mark { border-color: var(--tl-holiday-ink); border-style: dashed; background: var(--surface); }
 
   .submit-btn {
     width: 100%;
@@ -834,35 +849,35 @@
             <input type="radio" name="days" value="월요일">
             <span class="choice-body">
               <span class="choice-mark" aria-hidden="true">✓</span>
-              <span class="choice-text"><span class="choice-title">월요일</span><span class="choice-sub">오전 9시 ~ 오후 5시</span></span>
+              <span class="choice-text"><span class="choice-title">월요일</span><span class="choice-sub"><span class="sub-normal">오전 9시 ~ 오후 5시</span><span class="sub-past"></span></span></span>
             </span>
           </label>
           <label class="choice">
             <input type="radio" name="days" value="화요일">
             <span class="choice-body">
               <span class="choice-mark" aria-hidden="true">✓</span>
-              <span class="choice-text"><span class="choice-title">화요일</span><span class="choice-sub">오전 9시 ~ 오후 5시</span></span>
+              <span class="choice-text"><span class="choice-title">화요일</span><span class="choice-sub"><span class="sub-normal">오전 9시 ~ 오후 5시</span><span class="sub-past"></span></span></span>
             </span>
           </label>
           <label class="choice">
             <input type="radio" name="days" value="수요일">
             <span class="choice-body">
               <span class="choice-mark" aria-hidden="true">✓</span>
-              <span class="choice-text"><span class="choice-title">수요일</span><span class="choice-sub">오전만 해요 (오후 1시까지)</span></span>
+              <span class="choice-text"><span class="choice-title">수요일</span><span class="choice-sub"><span class="sub-normal">오전만 해요 (오후 1시까지)</span><span class="sub-past"></span></span></span>
             </span>
           </label>
           <label class="choice">
             <input type="radio" name="days" value="목요일">
             <span class="choice-body">
               <span class="choice-mark" aria-hidden="true">✓</span>
-              <span class="choice-text"><span class="choice-title">목요일</span><span class="choice-sub">밤 8시까지 진료해요</span></span>
+              <span class="choice-text"><span class="choice-title">목요일</span><span class="choice-sub"><span class="sub-normal">밤 8시까지 진료해요</span><span class="sub-past"></span></span></span>
             </span>
           </label>
           <label class="choice is-disabled is-holiday" data-tl-day="금">
             <input type="radio" name="days" value="금요일" disabled>
             <span class="choice-body">
               <span class="choice-mark" aria-hidden="true">✓</span>
-              <span class="choice-text"><span class="choice-title">금요일<span class="choice-holiday"> (12/25 성탄절 휴진)</span></span><span class="choice-sub"><span class="sub-normal">오전만 해요 (오후 1시까지)</span><span class="sub-holiday">성탄절이라 쉬어요</span></span></span>
+              <span class="choice-text"><span class="choice-title">금요일<span class="choice-holiday"> (12/25 성탄절 휴진)</span></span><span class="choice-sub"><span class="sub-normal">오전만 해요 (오후 1시까지)</span><span class="sub-holiday">성탄절이라 쉬어요</span><span class="sub-past"></span></span></span>
             </span>
           </label>
           <label class="choice">
@@ -1317,6 +1332,65 @@
       return '📅';
     }
 
+    // ── 현재 한국 시각 기준 '지난 요일 · 지난 시간대' 판정 ────────────
+    //  · 종료 시각이 지난 시간대는 표에서 '진료 끝'으로 바꾸고, 요일 버튼과 4번 시간 선택도 잠가요.
+    var DAY_TO_NAME = { '월': '월요일', '화': '화요일', '수': '수요일', '목': '목요일', '금': '금요일' };
+    // 표 칸(슬롯)별 종료 시각(분): w1/m1 10:30 · w2/m2 12:30 · a1 15:30 · a2 17:00 · n1 18:30 · n2 20:00
+    var SLOT_END_MIN = { w1: 630, m1: 630, w2: 750, m2: 750, a1: 930, a2: 1020, n1: 1110, n2: 1200 };
+    // 시간 선택 값별 종료 시각(분)
+    var TIME_END_MIN = {
+      '오전 (09:00~10:30)': 630,
+      '오전 (10:30~12:30)': 750,
+      '오후 (14:00~15:30)': 930,
+      '오후 (15:30~17:00)': 1020,
+      '목요일 야간 (17:00~18:30)': 1110,
+      '목요일 야간 (18:30~20:00)': 1200
+    };
+    // 요일별 마지막 영업 시간대 종료 시각(분): 월·화 17:00 / 수·금 오전만 12:30 / 목 20:00
+    var DAY_LAST_END_MIN = { '월': 1020, '화': 1020, '수': 750, '목': 1200, '금': 750 };
+    var TIME_VALUES = ['오전 (09:00~10:30)', '오전 (10:30~12:30)', '오후 (14:00~15:30)', '오후 (15:30~17:00)', '목요일 야간 (17:00~18:30)', '목요일 야간 (18:30~20:00)'];
+
+    function kstNow() {
+      var k = new Date(Date.now() + 9 * 60 * 60 * 1000);   // 기기 시간대와 상관없이 한국 시각 기준
+      return {
+        key: k.getUTCFullYear() + '-' + pad2(k.getUTCMonth() + 1) + '-' + pad2(k.getUTCDate()),
+        minutes: k.getUTCHours() * 60 + k.getUTCMinutes()
+      };
+    }
+    // 날짜(YYYY-MM-DD)가 오늘보다 이전이거나, 오늘인데 지금 시각이 종료 시각 이상이면 이미 지난 시간대
+    function isPastAt(dayKey, endMin) {
+      var now = kstNow();
+      if (dayKey < now.key) return true;
+      if (dayKey > now.key) return false;
+      return now.minutes >= endMin;
+    }
+    // 요일 상태: 'past' 지난 날짜 | 'today-done' 오늘 마지막 시간대까지 끝 | 'open' 아직 고를 수 있음
+    function dayPastState(day) {
+      var w = weekInfo(day);
+      if (!w) return null;
+      var now = kstNow();
+      if (w.key < now.key) return 'past';
+      if (w.key === now.key && now.minutes >= DAY_LAST_END_MIN[day]) return 'today-done';
+      return 'open';
+    }
+    function slotPastForDay(day, slot) {
+      var w = weekInfo(day);
+      return !!(w && slot && SLOT_END_MIN[slot] && isPastAt(w.key, SLOT_END_MIN[slot]));
+    }
+    // 그 요일이 원래 진료하는 시간대 (시간 값 → 슬롯)
+    function offeredTimes(day) {
+      var out = [];
+      var closedList = CLOSED_TIMES[DAY_TO_NAME[day]] || [];
+      for (var i = 0; i < TIME_VALUES.length; i++) {
+        var value = TIME_VALUES[i];
+        if (closedList.indexOf(value) >= 0) continue;
+        var slot = slotFor(value, day);
+        if (!slot) continue;
+        out.push({ value: value, slot: slot });
+      }
+      return out;
+    }
+
     // 선택한 주의 날짜·휴진을 표 머리글·탭·안내·요일 버튼에 반영
     function renderWeek() {
       // 주차 탭 (표 위 · 3번 요일 선택 위) 라벨과 선택 상태
@@ -1371,14 +1445,21 @@
         var dlabel = di.closest('label');
         if (!dlabel) continue;
         var h = holidayOf(dday);
-        di.disabled = !!h;
-        if (h) di.checked = false;
-        dlabel.classList.toggle('is-disabled', !!h);
+        // 휴진일은 기존대로, 그 밖에 이미 지난 날짜·오늘 진료가 끝난 요일도 잠가요
+        var past = h ? null : dayPastState(dday);
+        var pastLocked = !!past && past !== 'open';
+        var locked = !!h || pastLocked;
+        di.disabled = locked;
+        if (locked) di.checked = false;
+        dlabel.classList.toggle('is-disabled', locked);
         dlabel.classList.toggle('is-holiday', !!h);
+        dlabel.classList.toggle('is-past', !h && pastLocked);
         var hspan = dlabel.querySelector('.choice-holiday, .rf-choice-holiday');
         var hsub = dlabel.querySelector('.sub-holiday, .rf-sub-holiday');
         if (hspan && h) hspan.textContent = ' (' + h.short + ' ' + h.name + ' 휴진)';
         if (hsub && h) hsub.textContent = h.name + '이라 쉬어요';
+        var psub = dlabel.querySelector('.sub-past, .rf-sub-past');
+        if (psub && !h) psub.textContent = (past === 'today-done') ? '오늘 진료 끝' : '지난 요일';
       }
     }
     // 시간대 버튼 value → 요일별 슬롯 (오전 두 칸은 수·금에서 w1/w2로 자동 연결)
@@ -1417,38 +1498,18 @@
       return false;
     }
 
-    // 고른 요일(또는 '요일 무관'이면 휴진일을 뺀 모든 영업일)에서 이 시간대가 모두 '다 찼어요'(red)인지
-    function isAllRed(value, evalDays) {
-      if (!tlData || !evalDays.length) return false;
+    // 후보 시간대(요일·슬롯)가 모두 '다 찼어요'(red)인지. 실시간 현황이 없는 칸은 막지 않는다.
+    function allRedSlots(list) {
+      if (!tlData || !list.length) return false;
       var cells = activeCells();
       if (!cells) return false;
-      if (value === '시간 무관') {
-        // 고른 요일(들)의 영업 시간대가 하나라도 여유·보통이면 고를 수 있게 둔다
-        var sawAny = false;
-        for (var i = 0; i < evalDays.length; i++) {
-          var d = cells[evalDays[i]];
-          if (!d) return false;
-          var keys = Object.keys(d);
-          if (!keys.length) return false;
-          for (var j = 0; j < keys.length; j++) {
-            var c = d[keys[j]];
-            if (!c || c.status !== 'red') return false;
-            sawAny = true;
-          }
-        }
-        return sawAny;
+      for (var i = 0; i < list.length; i++) {
+        var d = cells[list[i].day];
+        var c = d ? d[list[i].slot] : null;
+        if (!c) return false;
+        if (c.status !== 'red') return false;
       }
-      if (!SLOTS[value]) return false;
-      var sawSlot = false;
-      for (var k = 0; k < evalDays.length; k++) {
-        var slot = slotFor(value, evalDays[k]);
-        if (!slot) continue;               // 그 요일에는 진료하지 않는 시간대(수·금 오후 등)
-        var cell = cellOf(evalDays[k], slot);
-        if (!cell) return false;           // 실시간 현황이 없으면 막지 않는다
-        if (cell.status !== 'red') return false;
-        sawSlot = true;
-      }
-      return sawSlot;
+      return true;
     }
 
     function applyTimeAvailability(dayValues) {
@@ -1467,21 +1528,49 @@
       } else {
         for (var b = 0; b < dayValues.length; b++) { if (NAME_TO_DAY[dayValues[b]]) evalDays.push(NAME_TO_DAY[dayValues[b]]); }
       }
+      // 아직 고를 수 있는 시간대만 모은다 (휴진·지난 날짜·이미 지난 시간대·그 요일에 없는 시간대는 뺌)
+      var remaining = [];
+      for (var r = 0; r < evalDays.length; r++) {
+        var rd = evalDays[r];
+        if (holidayOf(rd)) continue;
+        var offs = offeredTimes(rd);
+        for (var s = 0; s < offs.length; s++) {
+          if (slotPastForDay(rd, offs[s].slot)) continue;
+          remaining.push({ day: rd, slot: offs[s].slot, value: offs[s].value });
+        }
+      }
       var inputs = document.querySelectorAll(TIME_INPUT);
       for (var k = 0; k < inputs.length; k++) {
         var input = inputs[k];
-        var dayClosed = !!closed[input.value];                                  // 고른 요일이라 진료 끝
-        var fullClosed = isAllRed(input.value, evalDays);                       // 고른 요일(들)에 남은 자리가 없음
-        var implantClosed = implant && !IMPLANT_OK_TIMES[input.value];         // 임플란트 상담 시간대가 아님
-        var unavailable = dayClosed || fullClosed || implantClosed;            // 요일 규칙 + 마감 규칙 + 임플란트 규칙
+        var value = input.value;
+        var dayClosed = !!closed[value];                                  // 고른 요일이라 진료 끝 (CLOSED_TIMES)
+        var pastClosed = false;                                           // 이미 지난 시간대라 진료 끝
+        var fullClosed = false;                                           // 고른 요일(들)에 남은 자리가 없음
+        if (dayValues.length) {
+          if (value === '시간 무관') {
+            // 남은 영업 시간대가 하나도 없으면 진료 끝, 남은 것이 모두 다 찼으면 다 찼어요
+            pastClosed = remaining.length === 0;
+            fullClosed = remaining.length > 0 && allRedSlots(remaining);
+          } else if (TIME_END_MIN[value]) {
+            var cands = [];
+            for (var c = 0; c < remaining.length; c++) {
+              if (remaining[c].value === value) cands.push(remaining[c]);
+            }
+            pastClosed = dayClosed ? false : cands.length === 0;        // 규칙상 닫힌 시간이 아니어도 후보가 없으면 이미 지난 시간대
+            fullClosed = cands.length > 0 && allRedSlots(cands);
+          }
+        }
+        var offClosed = dayClosed || pastClosed;                          // '진료 끝'
+        var implantClosed = implant && !IMPLANT_OK_TIMES[value];          // 임플란트 상담 시간대가 아님
+        var unavailable = offClosed || fullClosed || implantClosed;       // 요일·지난 시간 + 마감 + 임플란트 규칙
         input.disabled = unavailable;
         var label = input.closest('label');
         if (label) {
           label.classList.toggle('is-disabled', unavailable);
           // 진료 끝이 아닌데 다 차서 막힌 칸은 '🔴 다 찼어요' 배지를 보여 준다
-          label.classList.toggle('is-full', fullClosed && !dayClosed);
-          // 요일 때문에 이미 진료 끝·마감인 칸이 아니고 임플란트 규칙 때문에 막힌 칸만 '임플란트 상담 외 시간'으로 보여 준다
-          label.classList.toggle('is-implant-limited', implantClosed && !dayClosed && !fullClosed);
+          label.classList.toggle('is-full', fullClosed && !offClosed);
+          // 요일·시간 때문에 이미 진료 끝·마감인 칸이 아니고 임플란트 규칙 때문에 막힌 칸만 '임플란트 상담 외 시간'으로 보여 준다
+          label.classList.toggle('is-implant-limited', implantClosed && !offClosed && !fullClosed);
         }
         if (unavailable && input.checked) input.checked = false;   // 먼저 골라 둔 시간도 즉시 해제
       }
@@ -1536,6 +1625,14 @@
           td.setAttribute('aria-label', day + '요일 ' + holiday.name + ' 휴진');
           continue;
         }
+        if (slotPastForDay(day, slot)) {
+          // 이미 시간이 지난 시간대: 실시간 접수 건수와 상관없이 '진료 끝'
+          td.className = 'tl-off';
+          td.textContent = '진료 끝';
+          td.setAttribute('title', day + '요일 진료 끝');
+          td.setAttribute('aria-label', day + '요일 진료 끝');
+          continue;
+        }
         var c = cellOf(day, slot);
         td.textContent = '';
         if (!c) {
@@ -1585,8 +1682,12 @@
       var anyDay = values.indexOf('요일 무관') >= 0;
       var days = [];
       if (anyDay) {
-        // 이번 주 휴진 요일은 '아무 요일이나 괜찮아요'의 여유 배지에서도 뺀다
-        for (var a = 0; a < DAY_KEYS.length; a++) { if (!holidayOf(DAY_KEYS[a])) days.push(DAY_KEYS[a]); }
+        // 이번 주 휴진 요일과 이미 다 지난 요일은 '아무 요일이나 괜찮아요'의 여유 배지에서도 뺀다
+        for (var a = 0; a < DAY_KEYS.length; a++) {
+          if (holidayOf(DAY_KEYS[a])) continue;
+          if (dayPastState(DAY_KEYS[a]) !== 'open') continue;
+          days.push(DAY_KEYS[a]);
+        }
       } else for (var j = 0; j < values.length; j++) { if (NAME_TO_DAY[values[j]]) days.push(NAME_TO_DAY[values[j]]); }
 
       var inputs = document.querySelectorAll(TIME_INPUT);
@@ -1635,6 +1736,7 @@
         for (var d = 0; d < days.length; d++) {
           var slot = slotFor(input.value, days[d]);
           if (!slot) continue;
+          if (slotPastForDay(days[d], slot)) continue;   // 이미 지난 시간대는 배지 후보에서 뺀다
           var c = cellOf(days[d], slot);
           if (c) cands.push({ day: days[d], status: c.status });
         }
@@ -1701,6 +1803,9 @@
         }
         tlStatusText = '실시간 현황' + (hhmm ? ' · ' + hhmm + ' 기준' : '');
       }
+      // 1분마다 갱신될 때도 현재 한국 시각·날짜를 다시 계산해 지난 요일·시간대를 자동으로 '진료 끝'으로 바꾼다
+      WEEKS = { this: buildWeek(0), next: buildWeek(1) };
+      renderWeek();
       renderStatus();
       renderTable();
       renderBadges();
