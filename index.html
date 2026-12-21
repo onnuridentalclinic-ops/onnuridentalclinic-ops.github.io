@@ -32,6 +32,8 @@
     --tl-red-bg: #FDE3DC;
     --tl-red-ink: #A6200B;
     --tl-off-ink: #8C8078;
+    --tl-holiday-bg: #ECE5DF;
+    --tl-holiday-ink: #5E524B;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -59,6 +61,8 @@
       --tl-red-bg: #46211A;
       --tl-red-ink: #FFA08C;
       --tl-off-ink: #9A8E85;
+      --tl-holiday-bg: #332B26;
+      --tl-holiday-ink: #D6C9BE;
     }
   }
 
@@ -262,6 +266,7 @@
   .rf-textarea { resize: vertical; min-height: 120px; }
   .rf-input.invalid, .rf-textarea.invalid { border-color: var(--err); background: var(--err-soft); }
   .reserve-card .rf-hint { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
+  .reserve-card .rf-hint-holiday { color: var(--brand-dark); font-weight: 800; }
   .rf-choices { display: grid; gap: 12px; grid-template-columns: 1fr; }
   .rf-choice { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .rf-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
@@ -291,6 +296,22 @@
   }
   .rf-choice.is-disabled .rf-choice-flag,
   .rf-choice input:disabled + .rf-choice-body .rf-choice-flag { display: none !important; }
+  /* 이번 주 휴진(예: 12/25 성탄절) 요일 버튼: 선택은 막되 이유가 읽히도록 차분한 회색 카드로 */
+  .rf-choice-holiday { display: none; white-space: nowrap; font-size: 0.9em; letter-spacing: -0.02em; }
+  .rf-sub-holiday { display: none; }
+  .rf-choice.is-holiday .rf-choice-holiday,
+  .rf-choice.is-holiday .rf-sub-holiday { display: inline; }
+  .rf-choice.is-holiday .rf-sub-normal { display: none; }
+  .rf-choice.is-holiday input:disabled + .rf-choice-body {
+    opacity: 1;
+    filter: none;
+    background: var(--tl-holiday-bg);
+    border-color: var(--line-strong);
+    border-style: dashed;
+  }
+  .rf-choice.is-holiday input:disabled + .rf-choice-body .rf-choice-title,
+  .rf-choice.is-holiday input:disabled + .rf-choice-body .rf-choice-sub { color: var(--tl-holiday-ink); }
+  .rf-choice.is-holiday input:disabled + .rf-choice-body .rf-choice-mark { border-color: var(--tl-holiday-ink); border-style: dashed; background: var(--surface); }
   .reserve-card .rf-error { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--err-soft); color: var(--err); border: 1.5px solid var(--err); font-size: 19px; font-weight: 800; line-height: 1.5; }
   .reserve-card .rf-cooldown-msg { margin: 0; padding: 16px; border-radius: 16px; background: var(--tl-yellow-bg); color: var(--tl-yellow-ink); border: 2px solid color-mix(in srgb, var(--tl-yellow-ink) 40%, transparent); font-size: 19.5px; font-weight: 800; line-height: 1.55; text-align: center; word-break: keep-all; scroll-margin-top: 90px; }
   .reserve-card .rf-cooldown-msg::before { content: "⏳ "; }
@@ -746,6 +767,11 @@
   .tl-cell.tl-empty { color: var(--ink-muted); font-size: 15px; font-weight: 700; }
   .tl-none { text-align: center; vertical-align: middle; font-size: 13px; font-weight: 700; color: var(--ink-muted); opacity: 0.55; }
   .tl-off { text-align: center; vertical-align: middle; font-size: 11px; font-weight: 700; color: var(--tl-off-ink); background: transparent; line-height: 1.15; letter-spacing: -0.05em; word-break: keep-all; padding: 2px 0; }
+  .tl-cell.tl-holiday { background: var(--tl-holiday-bg); color: var(--tl-holiday-ink); font-size: 12px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; white-space: nowrap; }
+  .tl-table thead th .tl-date { display: block; font-size: 11px; font-weight: 800; line-height: 1.25; color: var(--ink-muted); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tl-table thead th.is-holiday .tl-date { color: var(--brand-dark); }
+  .tl-period { margin: 3px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-size: 15px; font-weight: 800; line-height: 1.4; justify-self: start; word-break: keep-all; }
+  .tl-lg-holiday { padding: 1px 11px; border-radius: 999px; background: var(--tl-holiday-bg); color: var(--tl-holiday-ink); }
   .tl-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 11px; padding: 2px 4px 0; font-size: 15px; font-weight: 800; color: var(--ink); }
   .tl-lg { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
   .tl-lg > span:first-child { font-size: 16px; line-height: 1; }
@@ -997,11 +1023,11 @@
                   <span class="rf-choice-text"><span class="rf-choice-title">목요일</span><span class="rf-choice-sub">밤 8시까지 진료해요</span></span>
                 </span>
               </label>
-              <label class="rf-choice">
-                <input type="radio" name="rf-days" value="금요일">
+              <label class="rf-choice is-disabled is-holiday" data-tl-day="금">
+                <input type="radio" name="rf-days" value="금요일" disabled>
                 <span class="rf-choice-body">
                   <span class="rf-choice-mark" aria-hidden="true">✓</span>
-                  <span class="rf-choice-text"><span class="rf-choice-title">금요일</span><span class="rf-choice-sub">오전만 해요 (오후 1시까지)</span></span>
+                  <span class="rf-choice-text"><span class="rf-choice-title">금요일<span class="rf-choice-holiday"> (12/25 성탄절 휴진)</span></span><span class="rf-choice-sub"><span class="rf-sub-normal">오전만 해요 (오후 1시까지)</span><span class="rf-sub-holiday">성탄절이라 쉬어요</span></span></span>
                 </span>
               </label>
               <label class="rf-choice">
@@ -1012,22 +1038,23 @@
                 </span>
               </label>
             </div>
-            <p class="rf-hint">수요일·금요일은 오전만 진료해요. 토요일·일요일은 휴진이에요.</p>
+            <p class="rf-hint">수요일·금요일은 오전만 진료해요. 토요일·일요일은 휴진이에요.<br id="hintHolidayBr"><span class="rf-hint-holiday" id="hintHoliday">🎄 이번 주 금요일(12/25)은 성탄절 휴진이에요.</span></p>
           </fieldset>
           <div class="tl-box">
             <div class="tl-head">
               <p class="tl-title">🕘 언제 한가한지 한눈에 보기</p>
               <p class="tl-sub">실시간 접수 기준이에요. 요일을 고르시면 시간 옆에 여유가 표시돼요.</p>
+              <p class="tl-period" id="tlPeriod">이번 주 12월 21일 ~ 25일 기준</p>
             </div>
             <table class="tl-table" aria-label="요일별 시간대 예약 여유 현황">
               <thead>
                 <tr>
                   <th class="tl-th-time" scope="col">시간</th>
-                  <th scope="col">월</th>
-                  <th scope="col">화</th>
-                  <th scope="col">수</th>
-                  <th scope="col">목</th>
-                  <th scope="col">금</th>
+                  <th scope="col" data-tl-dow="월">월<span class="tl-date">12/21</span></th>
+                  <th scope="col" data-tl-dow="화">화<span class="tl-date">12/22</span></th>
+                  <th scope="col" data-tl-dow="수">수<span class="tl-date">12/23</span></th>
+                  <th scope="col" data-tl-dow="목">목<span class="tl-date">12/24</span></th>
+                  <th scope="col" class="is-holiday" data-tl-dow="금">금<span class="tl-date">12/25</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -1053,7 +1080,7 @@
                   <td class="tl-cell tl-empty" data-tl="화.a1">…</td>
                   <td class="tl-off">진료 끝</td>
                   <td class="tl-cell tl-empty" data-tl="목.a1">…</td>
-                  <td class="tl-off">진료 끝</td>
+                  <td class="tl-cell tl-holiday" data-tl-off="금" aria-label="금요일 성탄절 휴진">휴진</td>
                 </tr>
                 <tr>
                   <th scope="row"><span>15:30</span><span>~17:00</span></th>
@@ -1061,7 +1088,7 @@
                   <td class="tl-cell tl-empty" data-tl="화.a2">…</td>
                   <td class="tl-off">진료 끝</td>
                   <td class="tl-cell tl-empty" data-tl="목.a2">…</td>
-                  <td class="tl-off">진료 끝</td>
+                  <td class="tl-cell tl-holiday" data-tl-off="금" aria-label="금요일 성탄절 휴진">휴진</td>
                 </tr>
                 <tr>
                   <th scope="row"><span>17:00</span><span>~18:30</span></th>
@@ -1069,7 +1096,7 @@
                   <td class="tl-off">진료 끝</td>
                   <td class="tl-off">진료 끝</td>
                   <td class="tl-cell tl-empty" data-tl="목.n1">…</td>
-                  <td class="tl-off">진료 끝</td>
+                  <td class="tl-cell tl-holiday" data-tl-off="금" aria-label="금요일 성탄절 휴진">휴진</td>
                 </tr>
                 <tr>
                   <th scope="row"><span>18:30</span><span>~20:00</span></th>
@@ -1077,7 +1104,7 @@
                   <td class="tl-off">진료 끝</td>
                   <td class="tl-off">진료 끝</td>
                   <td class="tl-cell tl-empty" data-tl="목.n2">…</td>
-                  <td class="tl-off">진료 끝</td>
+                  <td class="tl-cell tl-holiday" data-tl-off="금" aria-label="금요일 성탄절 휴진">휴진</td>
                 </tr>
               </tbody>
             </table>
@@ -1085,8 +1112,9 @@
               <span class="tl-lg"><span aria-hidden="true">🟢</span> 여유</span>
               <span class="tl-lg"><span aria-hidden="true">🟡</span> 보통</span>
               <span class="tl-lg"><span aria-hidden="true">🔴</span> 거의 다 찼어요</span>
+              <span class="tl-lg tl-lg-holiday" id="tlLgHoliday">휴진</span>
             </div>
-            <p class="tl-foot">수·금은 오전만 진료해요</p>
+            <p class="tl-foot" id="tlFoot">수요일은 오전만 진료해요 · 금요일(12/25)은 성탄절 휴진이에요</p>
             <p class="tl-status" id="tlStatus" role="status" aria-live="polite">실시간 현황을 불러오는 중…</p>
           </div>
           <fieldset class="rstep" aria-labelledby="rf-step4Title">
@@ -1474,6 +1502,100 @@
     };
     var DAYS_INPUT = 'input[name="rf-days"]';
     var TIME_INPUT = 'input[name="rf-time"]';
+
+    // ── 이번 주 날짜 · 휴진 설정 ──────────────────────────────
+    //  · 이번 주 월~금 날짜는 오늘(한국 시간) 기준으로 자동 계산해요.
+    //  · HOLIDAYS 에 'YYYY-MM-DD': '휴진 이름' 을 넣으면 그 날은
+    //    신호등 표 여섯 칸이 모두 '휴진'이 되고, 요일 선택 버튼이 잠겨요.
+    //    지난 날짜는 다음 주에 저절로 빠지므로 자동으로 원래대로 돌아와요.
+    var HOLIDAYS = { '2026-12-25': '성탄절' };
+
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    function thisWeek() {
+      var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);   // 기기 시간대와 상관없이 한국 날짜 기준
+      var y = kst.getUTCFullYear(), m = kst.getUTCMonth(), d = kst.getUTCDate();
+      var offset = (kst.getUTCDay() + 6) % 7;                // 이번 주 월요일에서 며칠 지났는지 (월=0 … 일=6)
+      var days = [];
+      for (var i = 0; i < DAY_KEYS.length; i++) {
+        var dt = new Date(Date.UTC(y, m, d - offset + i));
+        var yy = dt.getUTCFullYear(), mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+        var key = yy + '-' + pad2(mm) + '-' + pad2(dd);
+        days.push({ day: DAY_KEYS[i], key: key, short: mm + '/' + dd, month: mm, date: dd, holiday: HOLIDAYS[key] || null });
+      }
+      return days;
+    }
+    var WEEK = thisWeek();
+
+    function weekInfo(day) {
+      for (var i = 0; i < WEEK.length; i++) if (WEEK[i].day === day) return WEEK[i];
+      return null;
+    }
+    function holidayOf(day) {
+      var w = weekInfo(day);
+      return (w && w.holiday) ? { name: w.holiday, short: w.short } : null;
+    }
+    function weekRangeLabel() {
+      var a = WEEK[0], b = WEEK[WEEK.length - 1];
+      return a.month === b.month
+        ? a.month + '월 ' + a.date + '일 ~ ' + b.date + '일'
+        : a.month + '월 ' + a.date + '일 ~ ' + b.month + '월 ' + b.date + '일';
+    }
+
+    // 이번 주 날짜·휴진을 표 머리글·안내·요일 버튼에 반영
+    function renderWeek() {
+      var ths = document.querySelectorAll('[data-tl-dow]');
+      for (var i = 0; i < ths.length; i++) {
+        var th = ths[i];
+        var w = weekInfo(th.getAttribute('data-tl-dow'));
+        if (!w) continue;
+        var dateEl = th.querySelector('.tl-date');
+        if (dateEl) dateEl.textContent = w.short;
+        th.setAttribute('aria-label', w.day + '요일 ' + w.month + '월 ' + w.date + '일' + (w.holiday ? ' ' + w.holiday + ' 휴진' : ''));
+        th.classList.toggle('is-holiday', !!w.holiday);
+      }
+
+      var period = document.getElementById('tlPeriod');
+      if (period) period.textContent = '이번 주 ' + weekRangeLabel() + ' 기준';
+
+      var fri = holidayOf('금');
+      var foot = document.getElementById('tlFoot');
+      if (foot) {
+        foot.textContent = fri
+          ? '수요일은 오전만 진료해요 · 금요일(' + fri.short + ')은 ' + fri.name + ' 휴진이에요'
+          : '수·금은 오전만 진료해요';
+      }
+
+      var lgHoliday = document.getElementById('tlLgHoliday');
+      if (lgHoliday) lgHoliday.hidden = !fri;
+
+      var hintBr = document.getElementById('hintHolidayBr');
+      var hint = document.getElementById('hintHoliday');
+      if (hint) {
+        hint.hidden = !fri;
+        if (hintBr) hintBr.hidden = !fri;
+        if (fri) hint.textContent = '🎄 이번 주 금요일(' + fri.short + ')은 ' + fri.name + ' 휴진이에요.';
+      }
+
+      // 요일 선택 버튼: 휴진인 요일은 잠그고 '(12/25 성탄절 휴진)'을 보여 줌
+      var dayInputs = document.querySelectorAll(DAYS_INPUT);
+      for (var k = 0; k < dayInputs.length; k++) {
+        var di = dayInputs[k];
+        var dday = NAME_TO_DAY[di.value];
+        if (!dday) continue;   // '요일 무관'
+        var dlabel = di.closest('label');
+        if (!dlabel) continue;
+        var h = holidayOf(dday);
+        di.disabled = !!h;
+        if (h) di.checked = false;
+        dlabel.classList.toggle('is-disabled', !!h);
+        dlabel.classList.toggle('is-holiday', !!h);
+        var hspan = dlabel.querySelector('.choice-holiday, .rf-choice-holiday');
+        var hsub = dlabel.querySelector('.sub-holiday, .rf-sub-holiday');
+        if (hspan && h) hspan.textContent = ' (' + h.short + ' ' + h.name + ' 휴진)';
+        if (hsub && h) hsub.textContent = h.name + '이라 쉬어요';
+      }
+    }
     // 시간대 버튼 value → 요일별 슬롯 (오전 두 칸은 수·금에서 w1/w2로 자동 연결)
     var SLOTS = {
       '오전 (09:00~10:30)':        { wf: 'w1', other: 'm1' },
@@ -1543,11 +1665,22 @@
         var td = cells[i];
         var parts = td.getAttribute('data-tl').split('.');
         var day = parts[0], slot = parts[1];
+        var holiday = holidayOf(day);
+        if (holiday) {
+          // 이번 주 휴진(성탄절 등) 날: 접수 건수와 상관없이 칸을 모두 '휴진'으로 표시
+          td.className = 'tl-cell tl-holiday';
+          td.textContent = '휴진';
+          td.setAttribute('title', day + '요일 ' + holiday.short + ' ' + holiday.name + ' 휴진');
+          td.setAttribute('aria-label', day + '요일 ' + holiday.name + ' 휴진');
+          continue;
+        }
         var c = cellOf(day, slot);
         td.textContent = '';
         if (!c) {
           td.className = 'tl-cell tl-empty';
           td.textContent = tlTried ? '–' : '…';
+          td.removeAttribute('title');
+          td.removeAttribute('aria-label');
           continue;
         }
         var meta = STATUS[c.status] || STATUS.green;
@@ -1560,6 +1693,24 @@
         td.setAttribute('title', day + '요일 ' + meta.word + ' (' + c.count + '건)');
         td.setAttribute('aria-label', day + '요일 ' + meta.word);
       }
+      // 표에 고정으로 '진료 끝'이라 적힌 칸(금요일 오후·저녁)도 휴진 날에는 '휴진'으로 덮어쓴다
+      var offs = document.querySelectorAll('[data-tl-off]');
+      for (var j = 0; j < offs.length; j++) {
+        var td2 = offs[j];
+        var day2 = td2.getAttribute('data-tl-off');
+        var holiday2 = holidayOf(day2);
+        if (holiday2) {
+          td2.className = 'tl-cell tl-holiday';
+          td2.textContent = '휴진';
+          td2.setAttribute('title', day2 + '요일 ' + holiday2.short + ' ' + holiday2.name + ' 휴진');
+          td2.setAttribute('aria-label', day2 + '요일 ' + holiday2.name + ' 휴진');
+        } else {
+          td2.className = 'tl-off';
+          td2.textContent = '진료 끝';
+          td2.removeAttribute('title');
+          td2.removeAttribute('aria-label');
+        }
+      }
     }
 
     function renderBadges() {
@@ -1569,8 +1720,10 @@
       applyTimeAvailability(values);
       var anyDay = values.indexOf('요일 무관') >= 0;
       var days = [];
-      if (anyDay) days = DAY_KEYS.slice();
-      else for (var j = 0; j < values.length; j++) { if (NAME_TO_DAY[values[j]]) days.push(NAME_TO_DAY[values[j]]); }
+      if (anyDay) {
+        // 이번 주 휴진 요일은 '아무 요일이나 괜찮아요'의 여유 배지에서도 뺀다
+        for (var a = 0; a < DAY_KEYS.length; a++) { if (!holidayOf(DAY_KEYS[a])) days.push(DAY_KEYS[a]); }
+      } else for (var j = 0; j < values.length; j++) { if (NAME_TO_DAY[values[j]]) days.push(NAME_TO_DAY[values[j]]); }
 
       var inputs = document.querySelectorAll(TIME_INPUT);
       for (var k = 0; k < inputs.length; k++) {
@@ -1677,6 +1830,7 @@
     var boxes = document.querySelectorAll(DAYS_INPUT);
     for (var b = 0; b < boxes.length; b++) boxes[b].addEventListener('change', renderBadges);
 
+    renderWeek();
     renderTable();
     renderBadges();
     refresh();
