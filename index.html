@@ -239,19 +239,6 @@
   .reserve-card { padding: 22px 16px 24px; display: grid; gap: 20px; }
   @media (min-width: 560px) { .reserve-card { padding: 26px 26px 26px; } }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-  .reserve-comfort {
-    margin: 0;
-    padding: 18px 16px 17px;
-    border-radius: 20px;
-    background: var(--brand-soft);
-    color: var(--brand-dark);
-    display: grid;
-    gap: 7px;
-    text-align: center;
-    justify-items: center;
-  }
-  .reserve-comfort strong { font-size: clamp(21px, 5.8vw, 24px); font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
-  .reserve-comfort span { font-size: clamp(18.5px, 5vw, 20.5px); font-weight: 800; line-height: 1.6; letter-spacing: -0.01em; word-break: keep-all; }
   /* 큰 번호 배지로 차례차례 안내 */
   .rstep { display: grid; gap: 14px; margin: 0; border: none; padding: 0; min-width: 0; }
   .rstep-head { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; }
@@ -305,7 +292,6 @@
   .rf-choice.is-disabled .rf-choice-flag,
   .rf-choice input:disabled + .rf-choice-body .rf-choice-flag { display: none !important; }
   .reserve-card .rf-error { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--err-soft); color: var(--err); border: 1.5px solid var(--err); font-size: 19px; font-weight: 800; line-height: 1.5; }
-  .rf-warm-box { margin: 0; padding: 16px; border-radius: 18px; background: var(--brand-soft); color: var(--brand-dark); font-size: 19px; font-weight: 800; line-height: 1.6; text-align: center; word-break: keep-all; }
   .reserve-card .rf-cooldown-msg { margin: 0; padding: 16px; border-radius: 16px; background: var(--tl-yellow-bg); color: var(--tl-yellow-ink); border: 2px solid color-mix(in srgb, var(--tl-yellow-ink) 40%, transparent); font-size: 19.5px; font-weight: 800; line-height: 1.55; text-align: center; word-break: keep-all; scroll-margin-top: 90px; }
   .reserve-card .rf-cooldown-msg::before { content: "⏳ "; }
   .rf-submit-area { display: grid; gap: 12px; }
@@ -901,10 +887,6 @@
         <span>간편 예약 신청</span>
       </div>
       <div class="card reserve-card">
-        <div class="reserve-comfort">
-          <strong>치과 오시기 많이 떨리고 걱정되시죠?</strong>
-          <span>온누리치과는 환자분 마음을 먼저 생각하며, 아프지 않게 천천히 다정하게 봐드릴게요.</span>
-        </div>
         <p class="reserve-lead">1번부터 차례대로 따라오시면 어렵지 않아요.</p>
         <form id="rf-form" class="rf-form" novalidate>
           <section class="rstep" aria-labelledby="rf-step1Title">
@@ -1197,7 +1179,6 @@
             </div>
           </section>
           <div class="rf-submit-area">
-            <p class="rf-warm-box">걱정 많이 하셨을 텐데, 신청해 주셔서 감사해요.<br>아프지 않게 천천히, 다정하게 봐드릴게요.</p>
             <p class="rf-error" id="rf-error" role="alert" hidden></p>
             <button type="submit" class="rf-submit" id="rf-submit">예약 신청 완료하기</button>
             <p class="rf-cooldown-msg" id="rf-cooldown-msg" role="status" aria-live="polite" hidden>이미 접수되었어요. 수정이나 추가 문의는 전화(032-676-2875)로 연락 주세요.</p>

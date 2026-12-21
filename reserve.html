@@ -245,33 +245,6 @@
     border: 0;
   }
 
-  /* ── 따뜻한 위로 문구 (도입부) ─────────────────────────── */
-  .hero-card .comfort {
-    margin: 2px 0 0;
-    padding: 18px 16px 17px;
-    border-radius: 20px;
-    background: var(--brand-soft);
-    color: var(--brand-dark);
-    display: grid;
-    gap: 7px;
-    max-width: 560px;
-    font-size: 20px;
-  }
-  .comfort strong {
-    font-size: clamp(21px, 5.8vw, 24px);
-    font-weight: 900;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    word-break: keep-all;
-  }
-  .comfort span {
-    font-size: clamp(18.5px, 5vw, 20.5px);
-    font-weight: 800;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
-    word-break: keep-all;
-  }
-
   /* ── 큰 번호 배지로 차례차례 안내 ─────────────────────── */
   .rstep { display: grid; gap: 14px; margin: 0; border: none; padding: 0; min-width: 0; }
   .rstep-head { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; }
@@ -498,18 +471,6 @@
   }
   .submit-btn:active { transform: scale(0.985); }
   .submit-btn:disabled { opacity: 0.6; cursor: default; }
-  .warm-box {
-    margin: 0;
-    padding: 16px 16px;
-    border-radius: 18px;
-    background: var(--brand-soft);
-    color: var(--brand-dark);
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.6;
-    text-align: center;
-    word-break: keep-all;
-  }
   .error-msg {
     margin: 0;
     padding: 14px 16px;
@@ -683,7 +644,6 @@
       <div class="tooth-badge" aria-hidden="true">🦷</div>
       <div class="eyebrow">온누리치과의원 · 간편 예약 신청</div>
       <h1>예약 시간 <span>남기기</span></h1>
-      <p class="comfort"><strong>치과 오시기 많이 떨리고 걱정되시죠?</strong><span>온누리치과는 환자분 마음을 먼저 생각하며, 아프지 않게 천천히 다정하게 봐드릴게요.</span></p>
       <p>편하신 요일과 시간을 눌러서 골라 주세요.<br>성함과 전화번호만 적으시면 돼요.</p>
     </section>
 
@@ -985,7 +945,6 @@
       </section>
 
       <div class="submit-area">
-        <p class="warm-box">걱정 많이 하셨을 텐데, 신청해 주셔서 감사해요.<br>아프지 않게 천천히, 다정하게 봐드릴게요.</p>
         <p class="error-msg" id="formError" role="alert" hidden></p>
         <button type="submit" class="submit-btn" id="submitBtn">예약 신청 완료하기</button>
         <p class="cooldown-msg" id="cooldownMsg" role="status" aria-live="polite" hidden>이미 접수되었어요. 수정이나 추가 문의는 전화(032-676-2875)로 연락 주세요.</p>
