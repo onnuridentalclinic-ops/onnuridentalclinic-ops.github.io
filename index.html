@@ -779,6 +779,38 @@
   .tl-status { margin: 0; text-align: center; font-size: 14.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
   .tl-status.is-error { color: var(--err); font-weight: 800; }
 
+  /* ── 주차 탭 (이번 주 / 다음 주) ─────────────────────────── */
+  .tl-week-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; }
+  .tl-week-tab {
+    min-height: 54px;
+    padding: 8px 6px;
+    border-radius: 14px;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+  }
+  .tl-week-tab .tl-week-tab-date { font-size: 13.5px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .tl-week-tab[aria-selected="true"] {
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(217, 72, 0, 0.28);
+  }
+  .tl-week-tab[aria-selected="true"] .tl-week-tab-date { color: #FFE8D6; }
+  .tl-week-tab:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
   /* 시간대 버튼 오른쪽 신호등 배지 */
   .tl-badge {
     flex-shrink: 0;
@@ -994,6 +1026,10 @@
                 <p class="rstep-sub">하나만 누르시면 돼요 <span class="rf-req">꼭 하나</span></p>
               </div>
             </div>
+            <div class="tl-week-tabs" role="tablist" aria-label="예약 주차 선택">
+              <button type="button" class="tl-week-tab" data-week-tab="this" role="tab" aria-selected="true">📅 이번 주 <span class="tl-week-tab-date">(12/21~25)</span></button>
+              <button type="button" class="tl-week-tab" data-week-tab="next" role="tab" aria-selected="false">📅 다음 주 <span class="tl-week-tab-date">(12/28~1/1)</span></button>
+            </div>
             <div class="rf-choices">
               <label class="rf-choice">
                 <input type="radio" name="rf-days" value="월요일">
@@ -1044,8 +1080,12 @@
             <div class="tl-head">
               <p class="tl-title">🕘 언제 한가한지 한눈에 보기</p>
               <p class="tl-sub">실시간 접수 기준이에요. 요일을 고르시면 시간 옆에 여유가 표시돼요.</p>
-              <p class="tl-period" id="tlPeriod">이번 주 12월 21일 ~ 25일 기준</p>
             </div>
+            <div class="tl-week-tabs" role="tablist" aria-label="예약 현황 주차 선택">
+              <button type="button" class="tl-week-tab" data-week-tab="this" role="tab" aria-selected="true">📅 이번 주 <span class="tl-week-tab-date">(12/21~25)</span></button>
+              <button type="button" class="tl-week-tab" data-week-tab="next" role="tab" aria-selected="false">📅 다음 주 <span class="tl-week-tab-date">(12/28~1/1)</span></button>
+            </div>
+            <p class="tl-period" id="tlPeriod">이번 주 12월 21일 ~ 25일 기준</p>
             <table class="tl-table" aria-label="요일별 시간대 예약 여유 현황">
               <thead>
                 <tr>
@@ -1454,9 +1494,10 @@
       if (days.length === 0) return rfShowErr('편한 요일을 하나 골라 주세요.');
       if (!time || time.disabled) return rfShowErr('편한 시간을 하나 골라 주세요.');
 
-      // 고른 불편한 곳은 남기실 말씀 필드에 [진료내용: ...] 로 합쳐 보내고,
+      // 희망 주차([희망 주차: 이번 주(...) / 다음 주(...)])와 고른 불편한 곳은 남기실 말씀 필드에 합쳐 보내고,
       // Google Form의 진료/증상 선택 칸(필수)에는 기존 보기 중 하나를 매핑해 보낸다.
-      const noteWithSymptom = ((symptomLabels.length ? '[진료내용: ' + symptomLabels.join(', ') + '] ' : '') + note).trim();
+      const weekTag = window.OnnuriWeek && window.OnnuriWeek.tagLabel ? '[희망 주차: ' + window.OnnuriWeek.tagLabel() + '] ' : '';
+      const noteWithSymptom = (weekTag + (symptomLabels.length ? '[진료내용: ' + symptomLabels.join(', ') + '] ' : '') + note).trim();
 
       const data = new URLSearchParams();
       data.append(RESERVE_FORM.entries.name, name);
@@ -1503,32 +1544,36 @@
     var DAYS_INPUT = 'input[name="rf-days"]';
     var TIME_INPUT = 'input[name="rf-time"]';
 
-    // ── 이번 주 날짜 · 휴진 설정 ──────────────────────────────
-    //  · 이번 주 월~금 날짜는 오늘(한국 시간) 기준으로 자동 계산해요.
+    // ── 이번 주 / 다음 주 날짜 · 휴진 설정 ─────────────────────
+    //  · 이번 주·다음 주 월~금 날짜는 오늘(한국 시간) 기준으로 자동 계산해요.
     //  · HOLIDAYS 에 'YYYY-MM-DD': '휴진 이름' 을 넣으면 그 날은
     //    신호등 표 여섯 칸이 모두 '휴진'이 되고, 요일 선택 버튼이 잠겨요.
     //    지난 날짜는 다음 주에 저절로 빠지므로 자동으로 원래대로 돌아와요.
-    var HOLIDAYS = { '2026-12-25': '성탄절' };
+    var HOLIDAYS = { '2026-12-25': '성탄절', '2027-01-01': '신정' };
 
     function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
-    function thisWeek() {
+    function buildWeek(weekOffset) {
       var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);   // 기기 시간대와 상관없이 한국 날짜 기준
       var y = kst.getUTCFullYear(), m = kst.getUTCMonth(), d = kst.getUTCDate();
       var offset = (kst.getUTCDay() + 6) % 7;                // 이번 주 월요일에서 며칠 지났는지 (월=0 … 일=6)
       var days = [];
       for (var i = 0; i < DAY_KEYS.length; i++) {
-        var dt = new Date(Date.UTC(y, m, d - offset + i));
+        var dt = new Date(Date.UTC(y, m, d - offset + i + weekOffset * 7));
         var yy = dt.getUTCFullYear(), mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
         var key = yy + '-' + pad2(mm) + '-' + pad2(dd);
         days.push({ day: DAY_KEYS[i], key: key, short: mm + '/' + dd, month: mm, date: dd, holiday: HOLIDAYS[key] || null });
       }
       return days;
     }
-    var WEEK = thisWeek();
+    var WEEKS = { this: buildWeek(0), next: buildWeek(1) };
+    var currentWeek = 'this';   // 'this' | 'next'
+    var WEEK_LABEL = { 'this': '이번 주', 'next': '다음 주' };
 
+    function activeWeek() { return WEEKS[currentWeek]; }
     function weekInfo(day) {
-      for (var i = 0; i < WEEK.length; i++) if (WEEK[i].day === day) return WEEK[i];
+      var week = activeWeek();
+      for (var i = 0; i < week.length; i++) if (week[i].day === day) return week[i];
       return null;
     }
     function holidayOf(day) {
@@ -1536,14 +1581,41 @@
       return (w && w.holiday) ? { name: w.holiday, short: w.short } : null;
     }
     function weekRangeLabel() {
-      var a = WEEK[0], b = WEEK[WEEK.length - 1];
+      var week = activeWeek();
+      var a = week[0], b = week[week.length - 1];
       return a.month === b.month
         ? a.month + '월 ' + a.date + '일 ~ ' + b.date + '일'
         : a.month + '월 ' + a.date + '일 ~ ' + b.month + '월 ' + b.date + '일';
     }
+    // 탭에 보여 줄 짧은 날짜: '12/21~25' (달이 다르면 '12/28~1/1')
+    function weekShortRange(week) {
+      var a = week[0], b = week[week.length - 1];
+      return a.month + '/' + a.date + '~' + (a.month === b.month ? String(b.date) : b.month + '/' + b.date);
+    }
+    // 폼에 함께 보낼 [희망 주차: ...] 문구용 (예: 이번 주(12/21~12/25) / 다음 주(12/28~01/01))
+    function weekTagLabel(weekKey) {
+      var week = WEEKS[weekKey];
+      var a = week[0], b = week[week.length - 1];
+      return WEEK_LABEL[weekKey] + '(' + pad2(a.month) + '/' + pad2(a.date) + '~' + pad2(b.month) + '/' + pad2(b.date) + ')';
+    }
+    function holidayEmoji(name) {
+      if (name === '성탄절') return '🎄';
+      if (name === '신정') return '🎍';
+      return '📅';
+    }
 
-    // 이번 주 날짜·휴진을 표 머리글·안내·요일 버튼에 반영
+    // 선택한 주의 날짜·휴진을 표 머리글·탭·안내·요일 버튼에 반영
     function renderWeek() {
+      // 주차 탭 (표 위 · 3번 요일 선택 위) 라벨과 선택 상태
+      var tabs = document.querySelectorAll('[data-week-tab]');
+      for (var t = 0; t < tabs.length; t++) {
+        var tab = tabs[t];
+        var wk = WEEKS[tab.getAttribute('data-week-tab')];
+        if (!wk) continue;
+        var dateSpan = tab.querySelector('.tl-week-tab-date');
+        if (dateSpan) dateSpan.textContent = '(' + weekShortRange(wk) + ')';
+        tab.setAttribute('aria-selected', tab.getAttribute('data-week-tab') === currentWeek ? 'true' : 'false');
+      }
       var ths = document.querySelectorAll('[data-tl-dow]');
       for (var i = 0; i < ths.length; i++) {
         var th = ths[i];
@@ -1556,7 +1628,7 @@
       }
 
       var period = document.getElementById('tlPeriod');
-      if (period) period.textContent = '이번 주 ' + weekRangeLabel() + ' 기준';
+      if (period) period.textContent = WEEK_LABEL[currentWeek] + ' ' + weekRangeLabel() + ' 기준';
 
       var fri = holidayOf('금');
       var foot = document.getElementById('tlFoot');
@@ -1574,10 +1646,10 @@
       if (hint) {
         hint.hidden = !fri;
         if (hintBr) hintBr.hidden = !fri;
-        if (fri) hint.textContent = '🎄 이번 주 금요일(' + fri.short + ')은 ' + fri.name + ' 휴진이에요.';
+        if (fri) hint.textContent = holidayEmoji(fri.name) + ' ' + WEEK_LABEL[currentWeek] + ' 금요일(' + fri.short + ')은 ' + fri.name + ' 휴진이에요.';
       }
 
-      // 요일 선택 버튼: 휴진인 요일은 잠그고 '(12/25 성탄절 휴진)'을 보여 줌
+      // 요일 선택 버튼: 고른 주에서 휴진인 요일은 잠그고 '(12/25 성탄절 휴진)' · '(1/1 신정 휴진)'을 보여 줌
       var dayInputs = document.querySelectorAll(DAYS_INPUT);
       for (var k = 0; k < dayInputs.length; k++) {
         var di = dayInputs[k];
@@ -1646,9 +1718,16 @@
     var tlData = null;
     var tlTried = false;
 
+    // 지금 고른 주차의 신호등 데이터 (이번 주: cells / 다음 주: nextWeek.cells)
+    function activeCells() {
+      if (!tlData) return null;
+      if (currentWeek === 'next') return (tlData.nextWeek && tlData.nextWeek.cells) ? tlData.nextWeek.cells : null;
+      return tlData.cells || null;
+    }
     function cellOf(day, slot) {
-      if (!tlData || !tlData.cells) return null;
-      var d = tlData.cells[day];
+      var cells = activeCells();
+      if (!cells) return null;
+      var d = cells[day];
       return (d && slot) ? (d[slot] || null) : null;
     }
 
@@ -1657,6 +1736,17 @@
       if (!el) return;
       el.textContent = text;
       el.classList.toggle('is-error', !!isError);
+    }
+    var tlStatusText = '';
+    function renderStatus() {
+      if (!tlTried) return;
+      if (!tlData) {
+        setStatus('지금은 실시간 현황을 불러오지 못했어요. 예약 신청은 그대로 하실 수 있고, 전화(032-676-2875)로 문의하셔도 됩니다.', true);
+      } else if (currentWeek === 'next' && !(tlData.nextWeek && tlData.nextWeek.cells)) {
+        setStatus('다음 주 실시간 현황을 불러오지 못했어요. 예약 신청은 그대로 하실 수 있어요.', true);
+      } else {
+        setStatus(tlStatusText, false);
+      }
     }
 
     function renderTable() {
@@ -1808,17 +1898,17 @@
     function applyTraffic(data) {
       tlTried = true;
       tlData = data || null;
-      renderTable();
+      tlStatusText = '';
       if (data) {
         var hhmm = '';
         if (data.updatedAt) {
           var at = new Date(data.updatedAt);
           if (!isNaN(at.getTime())) hhmm = at.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
         }
-        setStatus('실시간 현황' + (hhmm ? ' · ' + hhmm + ' 기준' : ''));
-      } else {
-        setStatus('지금은 실시간 현황을 불러오지 못했어요. 예약 신청은 그대로 하실 수 있고, 전화(032-676-2875)로 문의하셔도 됩니다.', true);
+        tlStatusText = '실시간 현황' + (hhmm ? ' · ' + hhmm + ' 기준' : '');
       }
+      renderStatus();
+      renderTable();
       renderBadges();
     }
 
@@ -1826,6 +1916,27 @@
       var data = await loadTraffic();
       applyTraffic(data);
     }
+
+    // 주차 탭(표 위 · 3번 요일 선택 위) 전환 — 두 곳이 양방향으로 같이 움직여요
+    function setWeek(weekKey) {
+      if (!WEEKS[weekKey] || currentWeek === weekKey) return;
+      currentWeek = weekKey;
+      renderWeek();
+      renderTable();
+      renderBadges();
+      renderStatus();
+    }
+    var weekTabs = document.querySelectorAll('[data-week-tab]');
+    for (var wt = 0; wt < weekTabs.length; wt++) {
+      weekTabs[wt].addEventListener('click', function () { setWeek(this.getAttribute('data-week-tab')); });
+    }
+
+    // 예약 신청 폼에서도 지금 고른 주차를 알 수 있게 공개해요
+    window.OnnuriWeek = {
+      current: function () { return currentWeek; },
+      label: function () { return WEEK_LABEL[currentWeek]; },
+      tagLabel: function () { return weekTagLabel(currentWeek); }
+    };
 
     var boxes = document.querySelectorAll(DAYS_INPUT);
     for (var b = 0; b < boxes.length; b++) boxes[b].addEventListener('change', renderBadges);

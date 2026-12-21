@@ -46,4 +46,5 @@ def load():
         "days": data.get("days"),
         "slots": data.get("slots"),
         "cells": data.get("cells"),
+        "nextWeek": data.get("nextWeek"),
     })
