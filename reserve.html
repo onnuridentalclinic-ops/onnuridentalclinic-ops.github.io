@@ -453,6 +453,11 @@
   }
   .choice.is-disabled .choice-flag,
   .choice input:disabled + .choice-body .choice-flag { display: none !important; }
+  /* 다 찬(🔴) 시간대: 고르는 칸은 흐리게 막되 '🔴 다 찼어요' 배지는 또렷하게 보여 줌 */
+  .choice.is-full input:disabled + .choice-body { opacity: 1; filter: none; }
+  .choice.is-full input:disabled + .choice-body .choice-mark,
+  .choice.is-full input:disabled + .choice-body .choice-text { opacity: 0.45; filter: grayscale(1); }
+  .choice.is-full input:disabled + .choice-body .tl-badge { opacity: 1; filter: none; }
   /* 이번 주 휴진(예: 12/25 성탄절) 요일 버튼: 선택은 막되 이유가 읽히도록 차분한 회색 카드로 */
   .choice-holiday { display: none; white-space: nowrap; font-size: 0.9em; letter-spacing: -0.02em; }
   .sub-holiday { display: none; }
@@ -930,7 +935,7 @@
         <div class="tl-legend" aria-label="범례">
           <span class="tl-lg"><span aria-hidden="true">🟢</span> 여유</span>
           <span class="tl-lg"><span aria-hidden="true">🟡</span> 보통</span>
-          <span class="tl-lg"><span aria-hidden="true">🔴</span> 거의 다 찼어요</span>
+          <span class="tl-lg"><span aria-hidden="true">🔴</span> 다 찼어요</span>
           <span class="tl-lg tl-lg-holiday" id="tlLgHoliday">휴진</span>
         </div>
         <p class="tl-foot" id="tlFoot">수요일은 오전만 진료해요 · 금요일(12/25)은 성탄절 휴진이에요</p>
@@ -942,7 +947,7 @@
           <span class="rstep-num" aria-hidden="true">4</span>
           <div class="rstep-head-text">
             <h2 class="rstep-title" id="step4Title">편한 시간 하나만 골라주세요</h2>
-            <p class="rstep-sub">하나만 누르시면 돼요 · 고른 요일에 진료가 끝난 시간은 흐리게 보여요</p>
+            <p class="rstep-sub">하나만 누르시면 돼요 · 진료가 끝났거나 다 찬 시간은 흐리게 보여요</p>
           </div>
         </div>
         <p class="implant-notice" id="implantNotice" hidden>🦷 임플란트·틀니 상담은 오전 9시·오후 2시 시간대만 예약 가능해요.</p>
@@ -1227,7 +1232,7 @@
     var STATUS = {
       green:  { dot: '🟢', word: '여유',           cellWord: '여유',   rank: 0 },
       yellow: { dot: '🟡', word: '보통',           cellWord: '보통',   rank: 1 },
-      red:    { dot: '🔴', word: '거의 다 찼어요', cellWord: '찼어요', rank: 2 }
+      red:    { dot: '🔴', word: '다 찼어요', cellWord: '찼어요', rank: 2 }
     };
     var DAYS_INPUT = 'input[name="days"]';
     var TIME_INPUT = 'input[name="time"]';
@@ -1396,6 +1401,40 @@
       return false;
     }
 
+    // 고른 요일(또는 '요일 무관'이면 휴진일을 뺀 모든 영업일)에서 이 시간대가 모두 '다 찼어요'(red)인지
+    function isAllRed(value, evalDays) {
+      if (!tlData || !evalDays.length) return false;
+      var cells = activeCells();
+      if (!cells) return false;
+      if (value === '시간 무관') {
+        // 고른 요일(들)의 영업 시간대가 하나라도 여유·보통이면 고를 수 있게 둔다
+        var sawAny = false;
+        for (var i = 0; i < evalDays.length; i++) {
+          var d = cells[evalDays[i]];
+          if (!d) return false;
+          var keys = Object.keys(d);
+          if (!keys.length) return false;
+          for (var j = 0; j < keys.length; j++) {
+            var c = d[keys[j]];
+            if (!c || c.status !== 'red') return false;
+            sawAny = true;
+          }
+        }
+        return sawAny;
+      }
+      if (!SLOTS[value]) return false;
+      var sawSlot = false;
+      for (var k = 0; k < evalDays.length; k++) {
+        var slot = slotFor(value, evalDays[k]);
+        if (!slot) continue;               // 그 요일에는 진료하지 않는 시간대(수·금 오후 등)
+        var cell = cellOf(evalDays[k], slot);
+        if (!cell) return false;           // 실시간 현황이 없으면 막지 않는다
+        if (cell.status !== 'red') return false;
+        sawSlot = true;
+      }
+      return sawSlot;
+    }
+
     function applyTimeAvailability(dayValues) {
       var closed = {};
       for (var i = 0; i < dayValues.length; i++) {
@@ -1404,18 +1443,29 @@
         for (var j = 0; j < list.length; j++) closed[list[j]] = true;
       }
       var implant = isImplantSelected();
+      // '요일 무관'이면 휴진일을 뺀 영업일 전체가 기준
+      var anyDay = dayValues.indexOf('요일 무관') >= 0;
+      var evalDays = [];
+      if (anyDay) {
+        for (var a = 0; a < DAY_KEYS.length; a++) { if (!holidayOf(DAY_KEYS[a])) evalDays.push(DAY_KEYS[a]); }
+      } else {
+        for (var b = 0; b < dayValues.length; b++) { if (NAME_TO_DAY[dayValues[b]]) evalDays.push(NAME_TO_DAY[dayValues[b]]); }
+      }
       var inputs = document.querySelectorAll(TIME_INPUT);
       for (var k = 0; k < inputs.length; k++) {
         var input = inputs[k];
         var dayClosed = !!closed[input.value];                                  // 고른 요일이라 진료 끝
+        var fullClosed = isAllRed(input.value, evalDays);                       // 고른 요일(들)에 남은 자리가 없음
         var implantClosed = implant && !IMPLANT_OK_TIMES[input.value];         // 임플란트 상담 시간대가 아님
-        var unavailable = dayClosed || implantClosed;                            // 요일 규칙 AND 임플란트 규칙
+        var unavailable = dayClosed || fullClosed || implantClosed;            // 요일 규칙 + 마감 규칙 + 임플란트 규칙
         input.disabled = unavailable;
         var label = input.closest('label');
         if (label) {
           label.classList.toggle('is-disabled', unavailable);
-          // 요일 때문에 이미 진료 끝인 칸은 '진료 끝'으로, 임플란트 규칙 때문에 막힌 칸만 '임플란트 상담 외 시간'으로 보여 준다
-          label.classList.toggle('is-implant-limited', implantClosed && !dayClosed);
+          // 진료 끝이 아닌데 다 차서 막힌 칸은 '🔴 다 찼어요' 배지를 보여 준다
+          label.classList.toggle('is-full', fullClosed && !dayClosed);
+          // 요일 때문에 이미 진료 끝·마감인 칸이 아니고 임플란트 규칙 때문에 막힌 칸만 '임플란트 상담 외 시간'으로 보여 준다
+          label.classList.toggle('is-implant-limited', implantClosed && !dayClosed && !fullClosed);
         }
         if (unavailable && input.checked) input.checked = false;   // 먼저 골라 둔 시간도 즉시 해제
       }
@@ -1532,7 +1582,19 @@
 
         if (input.disabled) {
           badge.hidden = false;
-          if (label && label.classList.contains('is-implant-limited')) {
+          if (label && label.classList.contains('is-full')) {
+            // 고른 요일(들)의 이 시간대는 이미 다 찼어요
+            badge.className = 'tl-badge tl-red';
+            if (input.value === '시간 무관') {
+              badge.textContent = '선택한 요일은 다 찼어요';
+              badge.setAttribute('aria-label', '선택한 요일은 모두 다 찼어요');
+              badge.setAttribute('title', '고른 요일에는 남은 시간대가 없어요');
+            } else {
+              badge.textContent = '🔴 다 찼어요';
+              badge.setAttribute('aria-label', '다 찼어요');
+              badge.setAttribute('title', '고른 요일의 이 시간대는 이미 다 찼어요');
+            }
+          } else if (label && label.classList.contains('is-implant-limited')) {
             // 임플란트·틀니 상담은 오전 9시·오후 2시 시간대만 가능
             badge.className = 'tl-badge tl-badge-implant';
             badge.textContent = '임플란트 상담 외 시간';
